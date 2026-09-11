@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>لوحة التحكم — NOVARA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">NOVARA<span>®</span></div>
+    <div class="topnav">
+      <span id="welcomeName"></span>
+      <button class="pill" id="copyLinkBtn">نسخ رابط لوحة التحكم</button>
+      <button class="pill" id="logoutBtn">تسجيل الخروج</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="dash" id="dashContent" style="display:none;">
+      <div class="dash-head">
+        <div>
+          <h1>لوحة التحكم بقاعدة البيانات</h1>
+          <p>إدارة كاملة لكل المستخدمين المسجَّلين في المنصة.</p>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">إجمالي المستخدمين</div></div>
+        <div class="stat"><div class="num" id="statAdmins">0</div><div class="lbl">عدد المشرفين</div></div>
+        <div class="stat"><div class="num" id="statToday">0</div><div class="lbl">تسجيلات اليوم</div></div>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="ابحث بالاسم أو البريد الإلكتروني…">
+        <button class="btn small ghost" id="addUserBtn">+ إضافة مستخدم</button>
+      </div>
+
+      <div id="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الاسم</th>
+              <th>البريد الإلكتروني</th>
+              <th>الصلاحية</th>
+              <th>تاريخ التسجيل</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="usersTbody"></tbody>
+        </table>
+        <div class="empty-note hidden" id="emptyNote">لا يوجد مستخدمون بعد.</div>
+      </div>
+    </div>
+
+    <div class="loading" id="loadingNote">جارٍ التحقق من صلاحياتك…</div>
+  </div>
+
+  <!-- Add / edit user modal -->
+  <div class="modal-bg hidden" id="modalBg">
+    <div class="modal">
+      <h3 id="modalTitle">إضافة مستخدم جديد</h3>
+      <div class="error-msg" id="modalError"></div>
+      <form id="modalForm">
+        <div class="field"><label>الاسم</label><input type="text" id="modalName"></div>
+        <div class="field"><label>البريد الإلكتروني</label><input type="email" id="modalEmail"></div>
+        <div class="field"><label id="modalPasswordLabel">كلمة المرور</label><input type="password" id="modalPassword"></div>
+        <div class="modal-actions">
+          <button type="submit" class="btn" id="modalSubmitBtn">إضافة</button>
+          <button type="button" class="btn ghost" id="cancelModalBtn">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="db.js"></script>
+  <script>
+    let users = [];
+    let me = null;
+    let editingUserId = null; // null = adding a new user
+
+    async function init(){
+      me = await getCurrentUser();
+      if(!me || me.role !== 'admin'){
+        location.href = 'login.html';
+        return;
+      }
+      document.getElementById('welcomeName').textContent = 'مرحباً، ' + me.name.split(' ')[0];
+      document.getElementById('loadingNote').style.display = 'none';
+      document.getElementById('dashContent').style.display = 'block';
+
+      users = await ensureSeedAdmin(await loadUsers());
+      renderTable();
+    }
+
+    function renderTable(query){
+      const q = (query || '').trim().toLowerCase();
+      const filtered = users.filter(u => !q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
+
+      document.getElementById('statTotal').textContent = users.length;
+      document.getElementById('statAdmins').textContent = users.filter(u => u.role === 'admin').length;
+      const today = new Date().toDateString();
+      document.getElementById('statToday').textContent = users.filter(u => new Date(u.createdAt).toDateString() === today).length;
+
+      const tbody = document.getElementById('usersTbody');
+      const emptyNote = document.getElementById('emptyNote');
+
+      if(users.length === 0){
+        tbody.innerHTML = '';
+        emptyNote.classList.remove('hidden');
+        return;
+      }
+      emptyNote.classList.add('hidden');
+
+      tbody.innerHTML = filtered.map(u => `
+        <tr>
+          <td>${escapeHtml(u.name)}</td>
+          <td style="color:var(--muted)">${escapeHtml(u.email)}</td>
+          <td>
+            <select data-role-for="${u.id}" ${u.id === me.id ? 'disabled' : ''}>
+              <option value="user" ${u.role === 'user' ? 'selected' : ''}>مستخدم</option>
+              <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>مشرف</option>
+            </select>
+          </td>
+          <td style="color:var(--muted); font-size:13px;">${new Date(u.createdAt).toLocaleDateString('ar-EG')}</td>
+          <td>
+            <div class="row-actions">
+              <button class="icon-btn" data-edit="${u.id}">تعديل</button>
+              <button class="icon-btn danger" data-del="${u.id}" ${u.id === me.id ? 'disabled' : ''}>حذف</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('[data-role-for]').forEach(sel => {
+        sel.onchange = async (e) => {
+          const id = sel.getAttribute('data-role-for');
+          const u = users.find(x => x.id === id);
+          u.role = e.target.value;
+          await saveUsers(users);
+          renderTable(document.getElementById('searchInput').value);
+        };
+      });
+
+      tbody.querySelectorAll('[data-del]').forEach(btn => {
+        btn.onclick = async () => {
+          const id = btn.getAttribute('data-del');
+          if(!confirm('هل أنت متأكد من حذف هذا المستخدم؟')) return;
+          users = users.filter(u => u.id !== id);
+          await saveUsers(users);
+          renderTable(document.getElementById('searchInput').value);
+        };
+      });
+
+      tbody.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.onclick = () => openModal(btn.getAttribute('data-edit'));
+      });
+    }
+
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function openModal(userId){
+      editingUserId = userId || null;
+      const modalBg = document.getElementById('modalBg');
+      const isNew = !editingUserId;
+      document.getElementById('modalTitle').textContent = isNew ? 'إضافة مستخدم جديد' : 'تعديل بيانات المستخدم';
+      document.getElementById('modalSubmitBtn').textContent = isNew ? 'إضافة' : 'حفظ التغييرات';
+      document.getElementById('modalPasswordLabel').textContent = isNew ? 'كلمة المرور' : 'كلمة المرور (اتركها فارغة لعدم التغيير)';
+      document.getElementById('modalError').textContent = '';
+
+      const u = isNew ? { name:'', email:'' } : users.find(x => x.id === editingUserId);
+      document.getElementById('modalName').value = u.name;
+      document.getElementById('modalEmail').value = u.email;
+      document.getElementById('modalPassword').value = '';
+
+      modalBg.classList.remove('hidden');
+    }
+
+    function closeModal(){
+      document.getElementById('modalBg').classList.add('hidden');
+      editingUserId = null;
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => renderTable(e.target.value));
+    document.getElementById('addUserBtn').addEventListener('click', () => openModal(null));
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+    document.getElementById('modalBg').addEventListener('click', (e) => { if(e.target.id === 'modalBg') closeModal(); });
+
+    document.getElementById('modalForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('modalName').value.trim();
+      const email = document.getElementById('modalEmail').value.trim().toLowerCase();
+      const password = document.getElementById('modalPassword').value;
+      const modalError = document.getElementById('modalError');
+
+      if(!name || !email){ modalError.textContent = 'الاسم والبريد الإلكتروني مطلوبان.'; return; }
+      const dup = users.find(u => u.email === email && u.id !== editingUserId);
+      if(dup){ modalError.textContent = 'هذا البريد الإلكتروني مستخدم بالفعل.'; return; }
+
+      if(editingUserId){
+        const u = users.find(x => x.id === editingUserId);
+        u.name = name; u.email = email;
+        if(password) u.password = password;
+      } else {
+        if(!password){ modalError.textContent = 'كلمة المرور مطلوبة للمستخدم الجديد.'; return; }
+        users.push({ id: uid(), name, email, password, role: 'user', createdAt: new Date().toISOString() });
+      }
+
+      await saveUsers(users);
+      closeModal();
+      renderTable(document.getElementById('searchInput').value);
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await clearSession();
+      location.href = 'login.html';
+    });
+
+    document.getElementById('copyLinkBtn').addEventListener('click', async (e) => {
+      const btn = e.target;
+      try{
+        await navigator.clipboard.writeText(location.href);
+        btn.textContent = 'تم نسخ الرابط ✓';
+      }catch(err){
+        btn.textContent = location.href;
+      }
+      setTimeout(() => { btn.textContent = 'نسخ رابط لوحة التحكم'; }, 2500);
+    });
+
+    init();
+  </script>
+</body>
+</html>

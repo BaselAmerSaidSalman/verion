@@ -1,0 +1,2873 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NOVARA — حسابك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #080808;
+    --panel: #101010;
+    --panel-2: #0c0c0c;
+    --line: rgba(255,255,255,0.09);
+    --line-strong: rgba(255,255,255,0.18);
+    --text: #f3f1ec;
+    --muted: #8a8a84;
+    --gold: #c9a227;
+    --danger: #d8503a;
+    --success: #5fb98a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Tajawal', sans-serif;
+    min-height:100vh;
+    line-height:1.6;
+  }
+  h1,h2,h3,.brand{ font-family:'Cairo', sans-serif; }
+
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 40px;
+    border-bottom:1px solid var(--line);
+  }
+  .brand{ font-weight:800; font-size:20px; letter-spacing:1px; color:var(--text); }
+  .brand span{ color:var(--gold); }
+  .topnav{ display:flex; gap:28px; align-items:center; font-size:14px; color:var(--muted); }
+  .topnav a, .topnav button{
+    background:none; border:none; color:var(--muted); cursor:pointer;
+    font-family:'Tajawal',sans-serif; font-size:14px; padding:0;
+  }
+  .topnav a.active, .topnav button.active{ color:var(--text); }
+  .topnav .pill{
+    border:1px solid var(--line-strong); border-radius:999px;
+    padding:8px 20px; color:var(--text);
+  }
+  .topnav .pill:hover{ border-color:var(--gold); color:var(--gold); }
+
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 24px; }
+
+  /* ---- Auth pages ---- */
+  .auth-shell{
+    min-height:calc(100vh - 78px);
+    display:flex; align-items:center; justify-content:center;
+    padding:60px 20px;
+  }
+  .auth-card{
+    width:100%; max-width:420px;
+  }
+  .eyebrow{ color:var(--gold); font-size:12px; letter-spacing:2px; margin-bottom:14px; font-weight:700;}
+  .auth-card h1{ font-size:36px; font-weight:800; margin:0 0 8px; }
+  .auth-card p.sub{ color:var(--muted); margin:0 0 34px; font-size:15px; }
+
+  .field{ margin-bottom:22px; }
+  .field label{ display:block; font-size:12.5px; color:var(--muted); margin-bottom:8px; letter-spacing:.4px;}
+  .field input, .field select{
+    width:100%; background:transparent; border:none; border-bottom:1px solid var(--line-strong);
+    color:var(--text); font-size:16px; padding:10px 2px; font-family:'Tajawal',sans-serif;
+    outline:none; transition:border-color .2s ease;
+  }
+  .field input:focus, .field select:focus{ border-color:var(--gold); }
+  .field select option{ background:#141414; color:var(--text); }
+
+  .btn{
+    width:100%; background:var(--text); color:#0a0a0a; border:none;
+    padding:15px; font-size:14px; font-weight:700; letter-spacing:.5px;
+    cursor:pointer; font-family:'Tajawal',sans-serif; border-radius:2px;
+    transition:opacity .15s ease;
+  }
+  .btn:hover{ opacity:.85; }
+  .btn.ghost{
+    background:transparent; color:var(--text); border:1px solid var(--line-strong);
+  }
+  .btn.danger{ background:var(--danger); color:#fff; }
+  .btn.small{ width:auto; padding:8px 16px; font-size:12.5px; }
+
+  .switch-line{ margin-top:26px; font-size:14px; color:var(--muted); text-align:center; }
+  .switch-line button{
+    background:none; border:none; color:var(--gold); cursor:pointer;
+    font-family:'Tajawal',sans-serif; font-size:14px; padding:0;
+  }
+  .error-msg{
+    color:var(--danger); font-size:13.5px; margin-bottom:0; min-height:0;
+  }
+  .error-msg:not(:empty){
+    background:rgba(216,80,58,0.12); border:1px solid var(--danger);
+    padding:10px 14px; border-radius:2px; margin-bottom:18px;
+  }
+  .success-msg{ color:var(--success); font-size:13.5px; margin-bottom:16px; }
+
+  /* ---- Dashboard ---- */
+  .dash{ padding:44px 0 80px; }
+  .dash-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:34px; flex-wrap:wrap; gap:16px;}
+  .dash-head h1{ font-size:30px; margin:0 0 6px; }
+  .dash-head p{ color:var(--muted); margin:0; font-size:14.5px; }
+
+  .stats-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:40px; }
+  .stat{ background:var(--panel); padding:24px; }
+  .stat .num{ font-size:32px; font-weight:800; font-family:'Cairo',sans-serif; }
+  .stat .lbl{ color:var(--muted); font-size:13px; margin-top:6px; }
+
+  .toolbar{ display:flex; gap:14px; align-items:center; margin-bottom:20px; flex-wrap:wrap; }
+  .toolbar input[type=text]{
+    background:var(--panel-2); border:1px solid var(--line); color:var(--text);
+    padding:10px 14px; font-family:'Tajawal',sans-serif; font-size:14px; flex:1; min-width:200px;
+    outline:none;
+  }
+  .toolbar input[type=text]:focus{ border-color:var(--gold); }
+
+  table{ width:100%; border-collapse:collapse; font-size:14px; }
+  thead th{
+    text-align:right; color:var(--muted); font-weight:600; font-size:12.5px;
+    letter-spacing:.4px; padding:12px 14px; border-bottom:1px solid var(--line-strong);
+  }
+  tbody td{ padding:14px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  tbody tr:hover{ background:rgba(255,255,255,0.02); }
+  .role-badge{
+    display:inline-block; padding:4px 12px; border-radius:999px; font-size:12px;
+    border:1px solid var(--line-strong);
+  }
+  .role-badge.admin{ color:var(--gold); border-color:var(--gold); }
+  .row-actions{ display:flex; gap:8px; }
+  .icon-btn{
+    background:transparent; border:1px solid var(--line-strong); color:var(--muted);
+    padding:6px 12px; font-size:12.5px; cursor:pointer; font-family:'Tajawal',sans-serif; border-radius:2px;
+  }
+  .icon-btn:hover{ color:var(--text); border-color:var(--text); }
+  .icon-btn.danger:hover{ color:var(--danger); border-color:var(--danger); }
+
+  .empty-note{ color:var(--muted); padding:40px; text-align:center; border:1px dashed var(--line); }
+
+  .profile-card{
+    max-width:520px; margin:60px auto; text-align:center;
+  }
+  .avatar{
+    width:76px; height:76px; border-radius:50%; background:var(--panel);
+    border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center;
+    font-size:26px; font-weight:800; font-family:'Cairo',sans-serif; margin:0 auto 20px; color:var(--gold);
+  }
+
+  .modal-bg{
+    position:fixed; inset:0; background:rgba(0,0,0,.65); display:flex; align-items:center; justify-content:center; z-index:50;
+  }
+  .modal{
+    background:var(--panel); border:1px solid var(--line-strong); padding:32px; width:100%; max-width:400px;
+  }
+  .modal h3{ margin:0 0 22px; font-size:20px; }
+  .modal-actions{ display:flex; gap:10px; margin-top:10px; }
+
+  .loading{ text-align:center; padding:60px; color:var(--muted); }
+  .hidden{ display:none !important; }
+
+  @media (max-width:640px){
+    .topbar{ padding:18px 20px; }
+    .topnav{ gap:16px; font-size:13px; }
+    .dash-head{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">NOVARA<span>®</span></div>
+    <div class="topnav" id="topnav"></div>
+  </div>
+  <div class="wrap" id="app">
+    <div class="loading">جارٍ التحميل…</div>
+  </div>
+
+```html
+<script>
+
+const USERS_KEY = 'users-db';
+const SESSION_KEY = 'session';
+
+/* =========================================================
+   ADMIN ACCOUNT
+   ========================================================= */
+
+const ADMIN_EMAIL = 'verioncompany10@gmail.com';
+
+
+/* =========================================================
+   STORAGE
+   ========================================================= */
+
+const storage = (window.storage) ? window.storage : {
+
+  async get(key, shared){
+
+    const k =
+      (shared ? 'shared:' : 'local:') + key;
+
+    const v =
+      localStorage.getItem(k);
+
+    if(v === null){
+
+      throw new Error('not found');
+
+    }
+
+    return {
+      key,
+      value: v,
+      shared
+    };
+  },
+
+
+  async set(key, value, shared){
+
+    const k =
+      (shared ? 'shared:' : 'local:') + key;
+
+    localStorage.setItem(k, value);
+
+    return {
+      key,
+      value,
+      shared
+    };
+  },
+
+
+  async delete(key, shared){
+
+    const k =
+      (shared ? 'shared:' : 'local:') + key;
+
+    localStorage.removeItem(k);
+
+    return {
+      key,
+      deleted: true,
+      shared
+    };
+  },
+
+
+  async list(){
+
+    return {
+      keys: []
+    };
+
+  }
+
+};
+
+
+/* =========================================================
+   APPLICATION STATE
+   ========================================================= */
+
+let state = {
+
+  view: 'login',
+
+  users: [],
+
+  session: null,
+
+  error: '',
+
+  editingUser: null,
+
+  searchQuery: '',
+
+  modal: null,
+
+  pendingView: null
+
+};
+
+
+/* =========================================================
+   USER ID
+   ========================================================= */
+
+function uid(){
+
+  return (
+    'u_' +
+    Date.now().toString(36) +
+    Math.random()
+      .toString(36)
+      .slice(2, 7)
+  );
+
+}
+
+
+/* =========================================================
+   INITIALS
+   ========================================================= */
+
+function initials(name){
+
+  return (name || '?')
+    .trim()
+    .split(' ')
+    .map(word => word[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+
+}
+
+
+/* =========================================================
+   LOAD USERS
+   ========================================================= */
+
+async function loadUsers(){
+
+  try{
+
+    const result =
+      await storage.get(
+        USERS_KEY,
+        true
+      );
+
+    if(
+      result &&
+      result.value
+    ){
+
+      return JSON.parse(
+        result.value
+      );
+
+    }
+
+    return [];
+
+  }catch(error){
+
+    console.error(
+      'Load users error:',
+      error
+    );
+
+    return [];
+
+  }
+
+}
+
+
+/* =========================================================
+   SAVE USERS
+   ========================================================= */
+
+async function saveUsers(users){
+
+  try{
+
+    await storage.set(
+      USERS_KEY,
+      JSON.stringify(users),
+      true
+    );
+
+    return true;
+
+  }catch(error){
+
+    console.error(
+      'Save users error:',
+      error
+    );
+
+    state.error =
+      'حدث خطأ أثناء حفظ البيانات.';
+
+    render();
+
+    return false;
+
+  }
+
+}
+
+
+/* =========================================================
+   LOAD SESSION
+   ========================================================= */
+
+async function loadSession(){
+
+  try{
+
+    const result =
+      await storage.get(
+        SESSION_KEY,
+        false
+      );
+
+    if(
+      result &&
+      result.value
+    ){
+
+      return JSON.parse(
+        result.value
+      );
+
+    }
+
+    return null;
+
+  }catch(error){
+
+    return null;
+
+  }
+
+}
+
+
+/* =========================================================
+   SAVE SESSION
+   ========================================================= */
+
+async function saveSession(session){
+
+  try{
+
+    await storage.set(
+      SESSION_KEY,
+      JSON.stringify(session),
+      false
+    );
+
+    return true;
+
+  }catch(error){
+
+    console.error(
+      'Save session error:',
+      error
+    );
+
+    return false;
+
+  }
+
+}
+
+
+/* =========================================================
+   CLEAR SESSION
+   ========================================================= */
+
+async function clearSession(){
+
+  try{
+
+    await storage.delete(
+      SESSION_KEY,
+      false
+    );
+
+  }catch(error){
+
+    console.error(
+      'Clear session error:',
+      error
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   ENSURE ADMIN
+   ========================================================= */
+
+async function ensureAdmin(){
+
+  /*
+   * Search ONLY by admin email.
+   */
+
+  let admin =
+    state.users.find(
+      user =>
+        user.email &&
+        user.email.toLowerCase() ===
+        ADMIN_EMAIL
+    );
+
+
+  /*
+   * If admin doesn't exist,
+   * create the admin account.
+   */
+
+  if(!admin){
+
+    admin = {
+
+      id: uid(),
+
+      name: 'Verion Admin',
+
+      email: ADMIN_EMAIL,
+
+      /*
+       * IMPORTANT:
+       * This is only for your current
+       * localStorage version.
+       *
+       * For a real production website,
+       * use Supabase Auth.
+       */
+
+      password: 'Verioncompany100$',
+
+      role: 'admin',
+
+      createdAt:
+        new Date().toISOString()
+
+    };
+
+
+    state.users.push(admin);
+
+
+    await saveUsers(
+      state.users
+    );
+
+  }
+
+
+  /*
+   * Make sure this email is ALWAYS admin.
+   */
+
+  admin.role = 'admin';
+
+
+  await saveUsers(
+    state.users
+  );
+
+
+  return admin;
+
+}
+
+
+/* =========================================================
+   CURRENT USER
+   ========================================================= */
+
+function currentUser(){
+
+  if(!state.session){
+
+    return null;
+
+  }
+
+
+  return (
+    state.users.find(
+      user =>
+        user.id ===
+        state.session.id
+    ) || null
+  );
+
+}
+
+
+/* =========================================================
+   CHECK ADMIN
+   ========================================================= */
+
+function isAdmin(user){
+
+  if(!user){
+
+    return false;
+
+  }
+
+
+  return (
+    user.email &&
+    user.email.toLowerCase() ===
+    ADMIN_EMAIL
+  );
+
+}
+
+
+/* =========================================================
+   REDIRECT AFTER LOGIN
+   ========================================================= */
+
+async function redirectAfterLogin(user){
+
+  if(!user){
+
+    state.error =
+      'لم يتم العثور على الحساب.';
+
+    render();
+
+    return;
+
+  }
+
+
+  /*
+   * ADMIN
+   */
+
+  if(isAdmin(user)){
+
+    /*
+     * Force admin role.
+     */
+
+    user.role = 'admin';
+
+
+    await saveUsers(
+      state.users
+    );
+
+
+    state.view =
+      'dashboard';
+
+
+    syncHash();
+
+
+    render();
+
+
+    return;
+
+  }
+
+
+  /*
+   * NORMAL USER
+   *
+   * Every account except the
+   * admin goes to courses.
+   */
+
+  user.role = 'user';
+
+
+  await saveUsers(
+    state.users
+  );
+
+
+  /*
+   * Save session before redirect.
+   */
+
+  await saveSession({
+
+    id: user.id
+
+  });
+
+
+  /*
+   * Go to courses.
+   */
+
+  window.location.href =
+    '../courses/index.html';
+
+}
+
+
+/* =========================================================
+   BOOT APPLICATION
+   ========================================================= */
+
+async function boot(){
+
+  /*
+   * Load database.
+   */
+
+  state.users =
+    await loadUsers();
+
+
+  /*
+   * Make sure admin exists.
+   */
+
+  await ensureAdmin();
+
+
+  /*
+   * Load current session.
+   */
+
+  state.session =
+    await loadSession();
+
+
+  /*
+   * Find current user.
+   */
+
+  const me =
+    currentUser();
+
+
+  /*
+   * User already logged in.
+   */
+
+  if(me){
+
+    await redirectAfterLogin(
+      me
+    );
+
+    return;
+
+  }
+
+
+  /*
+   * No active session.
+   */
+
+  const hash =
+    (location.hash || '')
+      .replace('#', '');
+
+
+  /*
+   * Select initial page.
+   */
+
+  if(hash === 'signup'){
+
+    state.view =
+      'signup';
+
+  }else{
+
+    state.view =
+      'login';
+
+  }
+
+
+  syncHash();
+
+  render();
+
+}
+
+
+/* =========================================================
+   HASH
+   ========================================================= */
+
+function syncHash(){
+
+  try{
+
+    history.replaceState(
+      null,
+      '',
+      '#' + state.view
+    );
+
+  }catch(error){
+
+    console.error(
+      error
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   CHANGE VIEW
+   ========================================================= */
+
+function setView(view){
+
+  state.view =
+    view;
+
+  state.error =
+    '';
+
+  state.modal =
+    null;
+
+  syncHash();
+
+  render();
+
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+function renderNav(){
+
+  const nav =
+    document.getElementById(
+      'topnav'
+    );
+
+
+  if(!nav){
+
+    return;
+
+  }
+
+
+  const me =
+    currentUser();
+
+
+  /*
+   * Logged in
+   */
+
+  if(me){
+
+    nav.innerHTML = `
+
+      <span>
+        مرحباً،
+        ${me.name.split(' ')[0]}
+      </span>
+
+      ${
+        isAdmin(me)
+        ?
+        `
+          <button
+            data-nav="dashboard"
+            class="${
+              state.view === 'dashboard'
+                ? 'active'
+                : ''
+            }"
+          >
+            لوحة التحكم
+          </button>
+        `
+        :
+        ''
+      }
+
+      <button
+        class="pill"
+        id="logoutBtn"
+      >
+        تسجيل الخروج
+      </button>
+
+    `;
+
+
+    /*
+     * Logout
+     */
+
+    const logoutBtn =
+      document.getElementById(
+        'logoutBtn'
+      );
+
+
+    if(logoutBtn){
+
+      logoutBtn.onclick =
+        async () => {
+
+          await clearSession();
+
+          state.session =
+            null;
+
+          state.view =
+            'login';
+
+          state.error =
+            '';
+
+          syncHash();
+
+          render();
+
+        };
+
+    }
+
+
+    /*
+     * Admin dashboard button
+     */
+
+    const dashboardBtn =
+      nav.querySelector(
+        '[data-nav="dashboard"]'
+      );
+
+
+    if(dashboardBtn){
+
+      dashboardBtn.onclick =
+        () => {
+
+          if(!isAdmin(
+            currentUser()
+          )){
+
+            window.location.href =
+              '../courses/index.html';
+
+            return;
+
+          }
+
+
+          setView(
+            'dashboard'
+          );
+
+        };
+
+    }
+
+    return;
+
+  }
+
+
+  /*
+   * Logged out
+   */
+
+  nav.innerHTML = `
+
+    <button
+      data-nav="login"
+      class="${
+        state.view === 'login'
+          ? 'active'
+          : ''
+      }"
+    >
+      تسجيل الدخول
+    </button>
+
+    <button
+      data-nav="signup"
+      class="pill"
+    >
+      إنشاء حساب
+    </button>
+
+  `;
+
+
+  const loginBtn =
+    nav.querySelector(
+      '[data-nav="login"]'
+    );
+
+
+  if(loginBtn){
+
+    loginBtn.onclick =
+      () => setView(
+        'login'
+      );
+
+  }
+
+
+  const signupBtn =
+    nav.querySelector(
+      '[data-nav="signup"]'
+    );
+
+
+  if(signupBtn){
+
+    signupBtn.onclick =
+      () => setView(
+        'signup'
+      );
+
+  }
+
+}
+
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+
+function render(){
+
+  renderNav();
+
+
+  const app =
+    document.getElementById(
+      'app'
+    );
+
+
+  if(!app){
+
+    return;
+
+  }
+
+
+  /*
+   * LOGIN
+   */
+
+  if(state.view === 'login'){
+
+    app.innerHTML =
+      tplLogin();
+
+  }
+
+
+  /*
+   * SIGNUP
+   */
+
+  else if(
+    state.view === 'signup'
+  ){
+
+    app.innerHTML =
+      tplSignup();
+
+  }
+
+
+  /*
+   * DASHBOARD
+   */
+
+  else if(
+    state.view === 'dashboard'
+  ){
+
+    const me =
+      currentUser();
+
+
+    /*
+     * Security check
+     */
+
+    if(
+      !me ||
+      !isAdmin(me)
+    ){
+
+      window.location.href =
+        '../courses/index.html';
+
+      return;
+
+    }
+
+
+    app.innerHTML =
+      tplDashboard();
+
+  }
+
+
+  /*
+   * PROFILE
+   */
+
+  else if(
+    state.view === 'profile'
+  ){
+
+    const me =
+      currentUser();
+
+
+    if(!me){
+
+      setView(
+        'login'
+      );
+
+      return;
+
+    }
+
+
+    app.innerHTML =
+      tplProfile();
+
+  }
+
+
+  /*
+   * Attach events
+   */
+
+  attachEvents();
+
+}
+
+
+/* =========================================================
+   LOGIN TEMPLATE
+   ========================================================= */
+
+function tplLogin(){
+
+  return `
+
+    <div class="auth-shell">
+
+      <div class="auth-card">
+
+        <div class="eyebrow">
+          SIGN IN
+        </div>
+
+        <h1>
+          Welcome back.
+        </h1>
+
+        <p class="sub">
+          Enter your details to access your account.
+        </p>
+
+        <div class="error-msg">
+          ${state.error}
+        </div>
+
+        <form id="loginForm">
+
+          <div class="field">
+
+            <label>
+              EMAIL ADDRESS
+            </label>
+
+            <input
+              type="email"
+              name="email"
+              autocomplete="email"
+              required
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label>
+              PASSWORD
+            </label>
+
+            <input
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              required
+            >
+
+          </div>
+
+
+          <button
+            class="btn"
+            type="submit"
+          >
+            SIGN IN
+          </button>
+
+        </form>
+
+
+        <div class="switch-line">
+
+          Don't have an account?
+
+          <button
+            id="toSignup"
+          >
+            Create one
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   SIGNUP TEMPLATE
+   ========================================================= */
+
+function tplSignup(){
+
+  return `
+
+    <div class="auth-shell">
+
+      <div class="auth-card">
+
+        <div class="eyebrow">
+          START YOUR JOURNEY
+        </div>
+
+        <h1>
+          Create account.
+        </h1>
+
+        <p class="sub">
+          Sign up to get access to your account.
+        </p>
+
+        <div class="error-msg">
+          ${state.error}
+        </div>
+
+
+        <form id="signupForm">
+
+          <div class="field">
+
+            <label>
+              FULL NAME
+            </label>
+
+            <input
+              type="text"
+              name="name"
+              autocomplete="name"
+              required
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label>
+              EMAIL ADDRESS
+            </label>
+
+            <input
+              type="email"
+              name="email"
+              autocomplete="email"
+              required
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label>
+              PASSWORD
+            </label>
+
+            <input
+              type="password"
+              name="password"
+              autocomplete="new-password"
+              required
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label>
+              CONFIRM PASSWORD
+            </label>
+
+            <input
+              type="password"
+              name="confirm"
+              autocomplete="new-password"
+              required
+            >
+
+          </div>
+
+
+          <button
+            class="btn"
+            type="submit"
+          >
+            CREATE ACCOUNT
+          </button>
+
+        </form>
+
+
+        <div class="switch-line">
+
+          Already have an account?
+
+          <button
+            id="toLogin"
+          >
+            Sign in
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   PROFILE TEMPLATE
+   ========================================================= */
+
+function tplProfile(){
+
+  const me =
+    currentUser();
+
+
+  return `
+
+    <div class="profile-card">
+
+      <div class="avatar">
+        ${initials(me.name)}
+      </div>
+
+      <h2>
+        ${me.name}
+      </h2>
+
+      <p
+        style="
+          color:var(--muted)
+        "
+      >
+        ${me.email}
+      </p>
+
+      <p
+        style="
+          color:var(--muted);
+          font-size:13.5px;
+          margin-top:24px;
+        "
+      >
+        حسابك مسجّل كمستخدم عادي.
+      </p>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+function tplDashboard(){
+
+  const me =
+    currentUser();
+
+
+  /*
+   * Extra security
+   */
+
+  if(
+    !me ||
+    !isAdmin(me)
+  ){
+
+    return '';
+
+  }
+
+
+  const query =
+    (state.searchQuery || '')
+      .trim()
+      .toLowerCase();
+
+
+  const users =
+    state.users.filter(
+      user =>
+
+        !query ||
+
+        user.name
+          .toLowerCase()
+          .includes(query) ||
+
+        user.email
+          .toLowerCase()
+          .includes(query)
+    );
+
+
+  const today =
+    new Date()
+      .toDateString();
+
+
+  const newToday =
+    state.users.filter(
+      user =>
+        new Date(
+          user.createdAt
+        ).toDateString()
+        === today
+    ).length;
+
+
+  const admins =
+    state.users.filter(
+      user =>
+        isAdmin(user)
+    ).length;
+
+
+  const rows =
+    users.map(
+      user => `
+
+        <tr>
+
+          <td>
+            ${user.name}
+          </td>
+
+          <td
+            style="
+              color:var(--muted)
+            "
+          >
+            ${user.email}
+          </td>
+
+          <td>
+
+            <select
+              data-role-for="${user.id}"
+              ${
+                user.email.toLowerCase()
+                === ADMIN_EMAIL
+                ? 'disabled'
+                : ''
+              }
+            >
+
+              <option
+                value="user"
+                ${
+                  !isAdmin(user)
+                    ? 'selected'
+                    : ''
+                }
+              >
+                مستخدم
+              </option>
+
+              <option
+                value="admin"
+                ${
+                  isAdmin(user)
+                    ? 'selected'
+                    : ''
+                }
+              >
+                مشرف
+              </option>
+
+            </select>
+
+          </td>
+
+          <td
+            style="
+              color:var(--muted);
+              font-size:13px;
+            "
+          >
+            ${
+              new Date(
+                user.createdAt
+              ).toLocaleDateString(
+                'ar-EG'
+              )
+            }
+          </td>
+
+          <td>
+
+            <div
+              class="row-actions"
+            >
+
+              <button
+                class="icon-btn"
+                data-edit="${user.id}"
+              >
+                تعديل
+              </button>
+
+              <button
+                class="icon-btn danger"
+                data-del="${user.id}"
+                ${
+                  user.email.toLowerCase()
+                  === ADMIN_EMAIL
+                  ? 'disabled'
+                  : ''
+                }
+              >
+                حذف
+              </button>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+      `
+    ).join('');
+
+
+  return `
+
+    <div class="dash">
+
+      <div class="dash-head">
+
+        <div>
+
+          <h1>
+            لوحة التحكم بقاعدة البيانات
+          </h1>
+
+          <p>
+            إدارة المستخدمين المسجلين في المنصة.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="stats-row">
+
+        <div class="stat">
+
+          <div class="num">
+            ${state.users.length}
+          </div>
+
+          <div class="lbl">
+            إجمالي المستخدمين
+          </div>
+
+        </div>
+
+
+        <div class="stat">
+
+          <div class="num">
+            ${admins}
+          </div>
+
+          <div class="lbl">
+            عدد المشرفين
+          </div>
+
+        </div>
+
+
+        <div class="stat">
+
+          <div class="num">
+            ${newToday}
+          </div>
+
+          <div class="lbl">
+            تسجيلات اليوم
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="toolbar">
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="ابحث بالاسم أو البريد الإلكتروني…"
+          value="${state.searchQuery || ''}"
+        >
+
+
+        <button
+          class="btn small ghost"
+          id="addUserBtn"
+        >
+          + إضافة مستخدم
+        </button>
+
+      </div>
+
+
+      ${
+        state.users.length === 0
+
+        ?
+
+        `
+          <div class="empty-note">
+            لا يوجد مستخدمون بعد.
+          </div>
+        `
+
+        :
+
+        `
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>
+                  الاسم
+                </th>
+
+                <th>
+                  البريد الإلكتروني
+                </th>
+
+                <th>
+                  الصلاحية
+                </th>
+
+                <th>
+                  تاريخ التسجيل
+                </th>
+
+                <th>
+                  إجراءات
+                </th>
+
+              </tr>
+
+            </thead>
+
+
+            <tbody>
+
+              ${rows}
+
+            </tbody>
+
+          </table>
+
+        `
+      }
+
+    </div>
+
+    ${state.modal || ''}
+
+  `;
+
+}
+
+
+/* =========================================================
+   EDIT MODAL
+   ========================================================= */
+
+function editModal(user){
+
+  const isNew =
+    !user;
+
+
+  const u =
+    user ||
+    {
+      name: '',
+      email: '',
+      password: '',
+      role: 'user'
+    };
+
+
+  return `
+
+    <div
+      class="modal-bg"
+      id="modalBg"
+    >
+
+      <div class="modal">
+
+        <h3>
+
+          ${
+            isNew
+              ? 'إضافة مستخدم جديد'
+              : 'تعديل بيانات المستخدم'
+          }
+
+        </h3>
+
+
+        <div
+          class="error-msg"
+          id="modalError"
+        ></div>
+
+
+        <form
+          id="modalForm"
+        >
+
+          <div class="field">
+
+            <label>
+              الاسم
+            </label>
+
+            <input
+              type="text"
+              name="name"
+              value="${u.name}"
+              required
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label>
+              البريد الإلكتروني
+            </label>
+
+            <input
+              type="email"
+              name="email"
+              value="${u.email}"
+              required
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label>
+              كلمة المرور
+            </label>
+
+            <input
+              type="password"
+              name="password"
+            >
+
+          </div>
+
+
+          <div class="modal-actions">
+
+            <button
+              type="submit"
+              class="btn"
+            >
+              ${
+                isNew
+                  ? 'إضافة'
+                  : 'حفظ التغييرات'
+              }
+            </button>
+
+
+            <button
+              type="button"
+              class="btn ghost"
+              id="cancelModal"
+            >
+              إلغاء
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   ATTACH EVENTS
+   ========================================================= */
+
+function attachEvents(){
+
+  /*
+   * SIGNUP
+   */
+
+  if(
+    state.view === 'signup'
+  ){
+
+    const toLogin =
+      document.getElementById(
+        'toLogin'
+      );
+
+
+    if(toLogin){
+
+      toLogin.onclick =
+        () => setView(
+          'login'
+        );
+
+    }
+
+
+    const signupForm =
+      document.getElementById(
+        'signupForm'
+      );
+
+
+    if(signupForm){
+
+      signupForm.onsubmit =
+        handleSignup;
+
+    }
+
+  }
+
+
+  /*
+   * LOGIN
+   */
+
+  else if(
+    state.view === 'login'
+  ){
+
+    const toSignup =
+      document.getElementById(
+        'toSignup'
+      );
+
+
+    if(toSignup){
+
+      toSignup.onclick =
+        () => setView(
+          'signup'
+        );
+
+    }
+
+
+    const loginForm =
+      document.getElementById(
+        'loginForm'
+      );
+
+
+    if(loginForm){
+
+      loginForm.onsubmit =
+        handleLogin;
+
+    }
+
+  }
+
+
+  /*
+   * DASHBOARD
+   */
+
+  else if(
+    state.view === 'dashboard'
+  ){
+
+    const search =
+      document.getElementById(
+        'searchInput'
+      );
+
+
+    if(search){
+
+      search.oninput =
+        event => {
+
+          state.searchQuery =
+            event.target.value;
+
+          render();
+
+
+          const input =
+            document.getElementById(
+              'searchInput'
+            );
+
+
+          if(input){
+
+            input.focus();
+
+          }
+
+        };
+
+    }
+
+
+    /*
+     * Add user
+     */
+
+    const addBtn =
+      document.getElementById(
+        'addUserBtn'
+      );
+
+
+    if(addBtn){
+
+      addBtn.onclick =
+        () => {
+
+          state.editingUser =
+            null;
+
+          state.modal =
+            editModal(null);
+
+          render();
+
+          bindModal();
+
+        };
+
+    }
+
+
+    /*
+     * Change role
+     */
+
+    document
+      .querySelectorAll(
+        '[data-role-for]'
+      )
+      .forEach(
+        select => {
+
+          select.onchange =
+            async event => {
+
+              const id =
+                select.getAttribute(
+                  'data-role-for'
+                );
+
+
+              const user =
+                state.users.find(
+                  u =>
+                    u.id === id
+                );
+
+
+              if(!user){
+
+                return;
+
+              }
+
+
+              /*
+               * NEVER allow the
+               * official admin email
+               * to become a normal user.
+               */
+
+              if(
+                user.email.toLowerCase()
+                === ADMIN_EMAIL
+              ){
+
+                user.role =
+                  'admin';
+
+              }else{
+
+                user.role =
+                  event.target.value;
+
+              }
+
+
+              await saveUsers(
+                state.users
+              );
+
+
+              render();
+
+            };
+
+        }
+      );
+
+
+    /*
+     * Delete users
+     */
+
+    document
+      .querySelectorAll(
+        '[data-del]'
+      )
+      .forEach(
+        button => {
+
+          button.onclick =
+            async () => {
+
+              const id =
+                button.getAttribute(
+                  'data-del'
+                );
+
+
+              const user =
+                state.users.find(
+                  u =>
+                    u.id === id
+                );
+
+
+              /*
+               * Never delete admin.
+               */
+
+              if(
+                user &&
+                user.email.toLowerCase()
+                === ADMIN_EMAIL
+              ){
+
+                alert(
+                  'لا يمكن حذف حساب الـ Admin.'
+                );
+
+                return;
+
+              }
+
+
+              if(
+                !confirm(
+                  'هل أنت متأكد من حذف هذا المستخدم؟'
+                )
+              ){
+
+                return;
+
+              }
+
+
+              state.users =
+                state.users.filter(
+                  u =>
+                    u.id !== id
+                );
+
+
+              await saveUsers(
+                state.users
+              );
+
+
+              render();
+
+            };
+
+        }
+      );
+
+
+    /*
+     * Edit users
+     */
+
+    document
+      .querySelectorAll(
+        '[data-edit]'
+      )
+      .forEach(
+        button => {
+
+          button.onclick =
+            () => {
+
+              const id =
+                button.getAttribute(
+                  'data-edit'
+                );
+
+
+              const user =
+                state.users.find(
+                  u =>
+                    u.id === id
+                );
+
+
+              if(!user){
+
+                return;
+
+              }
+
+
+              state.editingUser =
+                user;
+
+
+              state.modal =
+                editModal(
+                  user
+                );
+
+
+              render();
+
+              bindModal();
+
+            };
+
+        }
+      );
+
+  }
+
+}
+
+
+/* =========================================================
+   SIGNUP HANDLER
+   ========================================================= */
+
+async function handleSignup(event){
+
+  event.preventDefault();
+
+
+  const form =
+    event.target;
+
+
+  const name =
+    form.name.value.trim();
+
+
+  const email =
+    form.email.value
+      .trim()
+      .toLowerCase();
+
+
+  const password =
+    form.password.value;
+
+
+  const confirm =
+    form.confirm.value;
+
+
+  /*
+   * Validation
+   */
+
+  if(!name){
+
+    state.error =
+      'Please enter your full name.';
+
+    render();
+
+    return;
+
+  }
+
+
+  if(
+    !email ||
+    !email.includes('@')
+  ){
+
+    state.error =
+      'Please enter a valid email address.';
+
+    render();
+
+    return;
+
+  }
+
+
+  if(!password){
+
+    state.error =
+      'Please enter a password.';
+
+    render();
+
+    return;
+
+  }
+
+
+  if(password.length < 6){
+
+    state.error =
+      'Password must be at least 6 characters.';
+
+    render();
+
+    return;
+
+  }
+
+
+  if(password !== confirm){
+
+    state.error =
+      'Passwords do not match.';
+
+    render();
+
+    return;
+
+  }
+
+
+  /*
+   * Duplicate email
+   */
+
+  const exists =
+    state.users.some(
+      user =>
+        user.email.toLowerCase()
+        === email
+    );
+
+
+  if(exists){
+
+    state.error =
+      'This email is already registered.';
+
+    render();
+
+    return;
+
+  }
+
+
+  /*
+   * IMPORTANT:
+   *
+   * Only the official admin email
+   * can ever have admin role.
+   *
+   * Every new account is user.
+   */
+
+  const newUser = {
+
+    id: uid(),
+
+    name,
+
+    email,
+
+    password,
+
+    role:
+      email === ADMIN_EMAIL
+        ? 'admin'
+        : 'user',
+
+    createdAt:
+      new Date().toISOString()
+
+  };
+
+
+  /*
+   * Save account
+   */
+
+  state.users.push(
+    newUser
+  );
+
+
+  const saved =
+    await saveUsers(
+      state.users
+    );
+
+
+  if(!saved){
+
+    state.users =
+      state.users.filter(
+        u =>
+          u.id !== newUser.id
+      );
+
+    state.error =
+      'تعذر حفظ الحساب. حاول مرة أخرى.';
+
+    render();
+
+    return;
+
+  }
+
+
+  /*
+   * Create session
+   */
+
+  state.session = {
+
+    id: newUser.id
+
+  };
+
+
+  await saveSession(
+    state.session
+  );
+
+
+  /*
+   * Redirect
+   */
+
+  await redirectAfterLogin(
+    newUser
+  );
+
+}
+
+
+/* =========================================================
+   LOGIN HANDLER
+   ========================================================= */
+
+async function handleLogin(event){
+
+  event.preventDefault();
+
+
+  const form =
+    event.target;
+
+
+  const email =
+    form.email.value
+      .trim()
+      .toLowerCase();
+
+
+  const password =
+    form.password.value;
+
+
+  /*
+   * Validation
+   */
+
+  if(
+    !email ||
+    !password
+  ){
+
+    state.error =
+      'Please enter your email and password.';
+
+    render();
+
+    return;
+
+  }
+
+
+  /*
+   * Find account
+   */
+
+  const user =
+    state.users.find(
+      account =>
+        account.email.toLowerCase()
+        === email &&
+        account.password
+        === password
+    );
+
+
+  if(!user){
+
+    state.error =
+      'Incorrect email or password.';
+
+    render();
+
+    return;
+
+  }
+
+
+  /*
+   * Determine role.
+   *
+   * ONLY the official email
+   * is admin.
+   */
+
+  if(
+    user.email.toLowerCase()
+    === ADMIN_EMAIL
+  ){
+
+    user.role =
+      'admin';
+
+  }else{
+
+    user.role =
+      'user';
+
+  }
+
+
+  /*
+   * Save corrected role
+   */
+
+  await saveUsers(
+    state.users
+  );
+
+
+  /*
+   * Create session
+   */
+
+  state.session = {
+
+    id: user.id
+
+  };
+
+
+  await saveSession(
+    state.session
+  );
+
+
+  /*
+   * Redirect
+   */
+
+  await redirectAfterLogin(
+    user
+  );
+
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+function bindModal(){
+
+  const bg =
+    document.getElementById(
+      'modalBg'
+    );
+
+
+  if(!bg){
+
+    return;
+
+  }
+
+
+  /*
+   * Cancel
+   */
+
+  const cancel =
+    document.getElementById(
+      'cancelModal'
+    );
+
+
+  if(cancel){
+
+    cancel.onclick =
+      () => {
+
+        state.modal =
+          null;
+
+        state.editingUser =
+          null;
+
+        render();
+
+      };
+
+  }
+
+
+  /*
+   * Close by clicking outside
+   */
+
+  bg.addEventListener(
+    'click',
+    event => {
+
+      if(
+        event.target === bg
+      ){
+
+        state.modal =
+          null;
+
+        state.editingUser =
+          null;
+
+        render();
+
+      }
+
+    }
+  );
+
+
+  /*
+   * Submit
+   */
+
+  const modalForm =
+    document.getElementById(
+      'modalForm'
+    );
+
+
+  if(!modalForm){
+
+    return;
+
+  }
+
+
+  modalForm.onsubmit =
+    async event => {
+
+      event.preventDefault();
+
+
+      const form =
+        event.target;
+
+
+      const name =
+        form.name.value.trim();
+
+
+      const email =
+        form.email.value
+          .trim()
+          .toLowerCase();
+
+
+      const password =
+        form.password.value;
+
+
+      const modalError =
+        document.getElementById(
+          'modalError'
+        );
+
+
+      /*
+       * Validate
+       */
+
+      if(!name){
+
+        modalError.textContent =
+          'أدخل الاسم.';
+
+        return;
+
+      }
+
+
+      if(
+        !email ||
+        !email.includes('@')
+      ){
+
+        modalError.textContent =
+          'أدخل بريدًا إلكترونيًا صحيحًا.';
+
+        return;
+
+      }
+
+
+      /*
+       * Duplicate email
+       */
+
+      const duplicate =
+        state.users.find(
+          user =>
+            user.email.toLowerCase()
+            === email &&
+            (
+              !state.editingUser ||
+              user.id !==
+              state.editingUser.id
+            )
+        );
+
+
+      if(duplicate){
+
+        modalError.textContent =
+          'هذا البريد الإلكتروني مستخدم بالفعل.';
+
+        return;
+
+      }
+
+
+      /*
+       * Editing
+       */
+
+      if(state.editingUser){
+
+        const user =
+          state.editingUser;
+
+
+        /*
+         * Admin email cannot be changed
+         * into another account.
+         */
+
+        if(
+          user.email.toLowerCase()
+          === ADMIN_EMAIL
+        ){
+
+          user.email =
+            ADMIN_EMAIL;
+
+          user.role =
+            'admin';
+
+        }else{
+
+          user.email =
+            email;
+
+          user.role =
+            email === ADMIN_EMAIL
+              ? 'admin'
+              : 'user';
+
+        }
+
+
+        user.name =
+          name;
+
+
+        if(password){
+
+          user.password =
+            password;
+
+        }
+
+      }
+
+
+      /*
+       * New user
+       */
+
+      else{
+
+        state.users.push({
+
+          id: uid(),
+
+          name,
+
+          email,
+
+          password,
+
+          role:
+            email === ADMIN_EMAIL
+              ? 'admin'
+              : 'user',
+
+          createdAt:
+            new Date().toISOString()
+
+        });
+
+      }
+
+
+      /*
+       * Save
+       */
+
+      await saveUsers(
+        state.users
+      );
+
+
+      /*
+       * Close modal
+       */
+
+      state.modal =
+        null;
+
+      state.editingUser =
+        null;
+
+
+      render();
+
+    };
+
+}
+
+
+/* =========================================================
+   START APPLICATION
+   ========================================================= */
+
+boot();
+
+</script>
+```
+
+</body>
+</html>

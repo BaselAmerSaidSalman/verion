@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile — VÉRION</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" href="../Images/1bb08a43-98ad-4419-a72c-c666f49403e0-removebg-preview.png" type="image/png">
+
+    <link rel="stylesheet" href="profile.css">
+
+</head>
+
+<body>
+
+
+<header>
+
+    <a href="index.html" class="logo">VÉRION</a>
+
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="course.html">Courses</a>
+        <a href="profile.html" class="active">Profile</a>
+    </nav>
+
+</header>
+
+
+<main>
+
+    <section class="profile-hero">
+
+        <div class="profile-avatar">
+            B
+        </div>
+
+        <div>
+
+            <span class="eyebrow">
+                YOUR ACCOUNT
+            </span>
+
+            <h1>
+                Basel.
+            </h1>
+
+            <p>
+                basel@example.com
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section class="stats">
+
+        <div class="stat">
+            <span>COURSES</span>
+            <strong>03</strong>
+        </div>
+
+        <div class="stat">
+            <span>COMPLETED</span>
+            <strong>01</strong>
+        </div>
+
+        <div class="stat">
+            <span>AVERAGE PROGRESS</span>
+            <strong>68%</strong>
+        </div>
+
+    </section>
+
+
+    <section class="profile-content">
+
+
+        <div class="courses-section">
+
+            <span class="eyebrow">
+                YOUR LEARNING
+            </span>
+
+            <h2>
+                My <em>Courses.</em>
+            </h2>
+
+
+            <a href="course.html" class="course-card">
+
+                <div>
+
+                    <span class="course-number">
+                        COURSE 01
+                    </span>
+
+                    <h3>
+                        Build Your Brand
+                    </h3>
+
+                    <p>
+                        From idea to a complete,
+                        market-ready brand.
+                    </p>
+
+                </div>
+
+
+                <div class="course-progress">
+
+                    <strong>65%</strong>
+
+                    <div class="bar">
+                        <div style="width:65%"></div>
+                    </div>
+
+                    <span>
+                        12 / 18 LESSONS
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <a href="course.html" class="course-card">
+
+                <div>
+
+                    <span class="course-number">
+                        COURSE 02
+                    </span>
+
+                    <h3>
+                        Digital Marketing
+                    </h3>
+
+                    <p>
+                        Build a marketing system
+                        that brings customers.
+                    </p>
+
+                </div>
+
+
+                <div class="course-progress">
+
+                    <strong>42%</strong>
+
+                    <div class="bar">
+                        <div style="width:42%"></div>
+                    </div>
+
+                    <span>
+                        07 / 16 LESSONS
+                    </span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <aside class="account">
+
+            <span class="eyebrow">
+                ACCOUNT
+            </span>
+
+            <div class="field">
+
+                <label>FULL NAME</label>
+
+                <input
+                    type="text"
+                    value="Basel"
+                    id="name"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>EMAIL ADDRESS</label>
+
+                <input
+                    type="email"
+                    value="basel@example.com"
+                    id="email"
+                >
+
+            </div>
+
+
+            <button id="saveProfile">
+                SAVE CHANGES
+            </button>
+
+
+            <button id="logout" class="logout">
+                LOG OUT
+            </button>
+
+        </aside>
+
+    </section>
+
+</main>
+
+
+<script src="profile.js"></script>
+
+</body>
+</html>

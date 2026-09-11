@@ -1,0 +1,677 @@
+/* =========================================================
+   VÉRION — PRIVACY POLICY
+   PREMIUM LUXURY STYLESHEET
+========================================================= */
+
+:root {
+    --black: #050505;
+    --black-soft: #0b0b0b;
+    --black-card: #101010;
+
+    --white: #f7f5f0;
+    --white-soft: #c9c5bd;
+    --gray: #8b8882;
+
+    --gold: #c9a45c;
+    --gold-light: #e3c77f;
+
+    --border: rgba(201, 164, 92, 0.18);
+
+    --max-width: 1250px;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--black);
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.8;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 24px 6%;
+
+    background: rgba(5, 5, 5, 0.92);
+
+    border-bottom: 1px solid var(--border);
+
+    backdrop-filter: blur(20px);
+}
+
+.logo {
+    font-family: "Playfair Display", serif;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    letter-spacing: 7px;
+
+    color: var(--gold-light);
+
+    transition: 0.3s ease;
+}
+
+.logo:hover {
+    opacity: 0.75;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.navigation a {
+    position: relative;
+
+    color: var(--white-soft);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    transition: 0.3s ease;
+}
+
+.navigation a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--gold);
+
+    transition: 0.3s ease;
+}
+
+.navigation a:hover {
+    color: var(--gold-light);
+}
+
+.navigation a:hover::after {
+    width: 100%;
+}
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+.menu-toggle {
+    display: none;
+
+    background: none;
+    border: none;
+
+    cursor: pointer;
+
+    width: 35px;
+}
+
+.menu-toggle span {
+    display: block;
+
+    height: 1px;
+
+    margin: 7px 0;
+
+    background: var(--gold-light);
+
+    transition: 0.3s ease;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.privacy-hero {
+    position: relative;
+
+    min-height: 58vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 120px 6%;
+
+    overflow: hidden;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.privacy-hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 650px;
+    height: 650px;
+
+    right: -250px;
+    top: -250px;
+
+    border-radius: 50%;
+
+    background: rgba(201, 164, 92, 0.05);
+
+    filter: blur(80px);
+}
+
+.hero-content {
+    position: relative;
+
+    width: 100%;
+    max-width: var(--max-width);
+
+    margin: auto;
+}
+
+.eyebrow {
+    display: block;
+
+    margin-bottom: 25px;
+
+    color: var(--gold);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 5px;
+}
+
+.hero-content h1 {
+    max-width: 850px;
+
+    margin-bottom: 30px;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(55px, 8vw, 105px);
+
+    line-height: 0.95;
+
+    font-weight: 600;
+
+    letter-spacing: -3px;
+}
+
+.hero-content p {
+    max-width: 720px;
+
+    color: var(--white-soft);
+
+    font-size: 17px;
+
+    line-height: 1.9;
+}
+
+.updated {
+    margin-top: 35px;
+
+    color: var(--gray);
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   PRIVACY SECTION
+========================================================= */
+
+.privacy-section {
+    padding: 110px 6%;
+}
+
+.privacy-layout {
+    max-width: var(--max-width);
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 260px 1fr;
+
+    gap: 100px;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.privacy-sidebar {
+    position: sticky;
+
+    top: 120px;
+
+    align-self: start;
+
+    display: flex;
+
+    flex-direction: column;
+
+    border-left: 1px solid var(--border);
+}
+
+.sidebar-title {
+    padding: 0 0 20px 25px;
+
+    color: var(--gold);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+.privacy-sidebar a {
+    padding: 9px 25px;
+
+    color: var(--gray);
+
+    font-size: 12px;
+
+    transition: 0.3s ease;
+}
+
+.privacy-sidebar a:hover {
+    color: var(--gold-light);
+
+    padding-left: 32px;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.privacy-content {
+    max-width: 850px;
+}
+
+.privacy-content section {
+    margin-bottom: 110px;
+
+    scroll-margin-top: 120px;
+}
+
+.section-number {
+    display: block;
+
+    margin-bottom: 15px;
+
+    color: var(--gold);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+}
+
+.privacy-content h2 {
+    margin-bottom: 25px;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(35px, 4vw, 55px);
+
+    line-height: 1.1;
+
+    font-weight: 600;
+
+    color: var(--white);
+}
+
+.privacy-content h3 {
+    margin: 35px 0 15px;
+
+    color: var(--gold-light);
+
+    font-size: 17px;
+
+    font-weight: 600;
+}
+
+.privacy-content p {
+    margin-bottom: 22px;
+
+    color: var(--white-soft);
+
+    font-size: 15px;
+
+    line-height: 2;
+}
+
+.privacy-content ul {
+    margin: 25px 0 30px;
+
+    padding-left: 20px;
+}
+
+.privacy-content li {
+    margin-bottom: 12px;
+
+    padding-left: 8px;
+
+    color: var(--white-soft);
+
+    font-size: 15px;
+}
+
+.privacy-content li::marker {
+    color: var(--gold);
+}
+
+
+/* =========================================================
+   CONTACT BOX
+========================================================= */
+
+.contact-box {
+    padding: 50px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(201, 164, 92, 0.09),
+        rgba(255, 255, 255, 0.015)
+    );
+
+    border: 1px solid var(--border);
+
+    border-radius: 2px;
+}
+
+.contact-link {
+    display: inline-block;
+
+    margin-top: 15px;
+
+    color: var(--gold-light);
+
+    font-size: 15px;
+
+    letter-spacing: 1px;
+
+    border-bottom: 1px solid var(--gold);
+
+    padding-bottom: 5px;
+
+    transition: 0.3s ease;
+}
+
+.contact-link:hover {
+    color: var(--white);
+
+    border-color: var(--white);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.site-footer {
+    padding: 80px 6% 35px;
+
+    text-align: center;
+
+    border-top: 1px solid var(--border);
+}
+
+.footer-brand {
+    font-family: "Playfair Display", serif;
+
+    color: var(--gold-light);
+
+    font-size: 30px;
+
+    letter-spacing: 8px;
+}
+
+.site-footer p {
+    margin-top: 15px;
+
+    color: var(--gray);
+
+    font-size: 13px;
+}
+
+.footer-links {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 30px;
+
+    margin: 35px 0;
+}
+
+.footer-links a {
+    color: var(--white-soft);
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+    transition: 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--gold-light);
+}
+
+.copyright {
+    padding-top: 30px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+    color: #666;
+
+    font-size: 11px;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .privacy-layout {
+        grid-template-columns: 1fr;
+
+        gap: 60px;
+    }
+
+    .privacy-sidebar {
+        position: relative;
+
+        top: 0;
+
+        display: grid;
+
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar-title {
+        grid-column: 1 / -1;
+    }
+
+    .privacy-content {
+        max-width: 100%;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .site-header {
+        padding: 20px 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+
+        letter-spacing: 5px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navigation {
+        position: absolute;
+
+        top: 100%;
+
+        left: 0;
+
+        width: 100%;
+
+        display: none;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 0;
+
+        padding: 20px 6%;
+
+        background: rgba(5, 5, 5, 0.98);
+
+        border-bottom: 1px solid var(--border);
+    }
+
+    .navigation.active {
+        display: flex;
+    }
+
+    .navigation a {
+        width: 100%;
+
+        padding: 15px 0;
+    }
+
+    .privacy-hero {
+        min-height: 55vh;
+
+        padding: 90px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 55px;
+
+        letter-spacing: -2px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .privacy-section {
+        padding: 75px 6%;
+    }
+
+    .privacy-sidebar {
+        display: flex;
+    }
+
+    .privacy-content section {
+        margin-bottom: 75px;
+    }
+
+    .privacy-content h2 {
+        font-size: 38px;
+    }
+
+    .privacy-content p,
+    .privacy-content li {
+        font-size: 14px;
+    }
+
+    .contact-box {
+        padding: 30px 25px;
+    }
+
+    .footer-links {
+        flex-direction: column;
+
+        gap: 15px;
+    }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+:focus-visible {
+    outline: 1px solid var(--gold-light);
+
+    outline-offset: 5px;
+}
+
+
+/* =========================================================
+   SELECTION
+========================================================= */
+
+::selection {
+    background: var(--gold);
+
+    color: var(--black);
+}

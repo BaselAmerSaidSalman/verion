@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complete Payment — VÉRION</title>
+
+    <meta
+        name="description"
+        content="Complete your VÉRION lifetime access payment."
+    >
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="Images/1bb08a43-98ad-4419-a72c-c666f49403e0-removebg-preview.png" type="image/png">
+
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BACKGROUND
+    ====================================================== -->
+
+    <div class="page-background">
+
+        <div class="ambient-light ambient-light-1"></div>
+
+        <div class="ambient-light ambient-light-2"></div>
+
+        <div class="background-grid"></div>
+
+        <div class="noise"></div>
+
+    </div>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="topbar">
+
+        <a href="index.html" class="brand">
+            VÉRION<span>®</span>
+        </a>
+
+        <div class="checkout-status">
+
+            <span class="status-dot"></span>
+
+            <span>
+                SECURE CHECKOUT
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="payment-page">
+
+        <section class="payment-container">
+
+            <!-- =================================================
+                 CARD
+            ================================================== -->
+
+            <div class="payment-card">
+
+                <!-- Decorative corners -->
+
+                <span class="corner corner-tl"></span>
+
+                <span class="corner corner-tr"></span>
+
+                <span class="corner corner-bl"></span>
+
+                <span class="corner corner-br"></span>
+
+
+                <!-- =================================================
+                     HEADER
+                ================================================== -->
+
+                <div class="card-header">
+
+                    <div class="overline">
+
+                        <span class="overline-line"></span>
+
+                        LIFETIME ACCESS
+
+                        <span class="overline-line"></span>
+
+                    </div>
+
+
+                    <h1>
+                        Complete your
+                        <span>payment.</span>
+                    </h1>
+
+
+                    <p class="subtitle">
+                        One payment gives you lifetime access
+                        to the VÉRION Branding Guide.
+                    </p>
+
+                </div>
+
+
+                <!-- =================================================
+                     PRODUCT / PRICE
+                ================================================== -->
+
+                <div class="product-section">
+
+                    <div class="product-label">
+                        VÉRION BRANDING GUIDE
+                    </div>
+
+
+                    <div class="price">
+                        <small>$</small>9.99
+                    </div>
+
+
+                    <div class="lifetime">
+
+                        <span></span>
+
+                        PAY ONCE · ACCESS FOREVER
+
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     PAYMENT METHOD
+                ================================================== -->
+
+                <div class="payment-method">
+
+                    <div class="method-header">
+
+                        <div>
+
+                            <span class="method-label">
+                                PAYMENT METHOD
+                            </span>
+
+                            <h2>
+                                Vodafone Cash
+                            </h2>
+
+                        </div>
+
+
+                        <div class="method-mark">
+                            V
+                        </div>
+
+                    </div>
+
+
+                    <div class="method-body">
+
+                        <!-- Vodafone number -->
+
+                        <div class="payment-detail">
+
+                            <div class="detail-left">
+
+                                <span>
+                                    VODAFONE CASH NUMBER
+                                </span>
+
+                                <strong id="vodafoneNumber">
+                                    +201043172366
+                                </strong>
+
+                            </div>
+
+
+                            <button
+                                type="button"
+                                class="copy-btn"
+                                id="copyNumber"
+                            >
+                                COPY
+                            </button>
+
+                        </div>
+
+
+                        <div class="detail-line"></div>
+
+
+                        <!-- Amount -->
+
+                        <div class="payment-detail">
+
+                            <div class="detail-left">
+
+                                <span>
+                                    EXACT AMOUNT
+                                </span>
+
+                                <strong class="amount">
+                                    499 EGP
+                                </strong>
+
+                            </div>
+
+
+                            <div class="amount-status">
+                                REQUIRED
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     INSTRUCTIONS
+                ================================================== -->
+
+                <div class="instruction">
+
+                    <div class="instruction-number">
+                        01
+                    </div>
+
+                    <div class="instruction-content">
+
+                        <h3>
+                            Send your payment
+                        </h3>
+
+                        <p>
+                            Send exactly <strong>499 EGP</strong>
+                            to the Vodafone Cash number above.
+                            After completing the transfer, enter
+                            your transaction reference below.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     ERROR MESSAGE
+                ================================================== -->
+
+                <div
+                    id="errorMsg"
+                    class="error-msg"
+                ></div>
+
+
+                <!-- =================================================
+                     FORM
+                ================================================== -->
+
+                <form id="paymentForm">
+
+                    <div class="field">
+
+                        <label for="transactionReference">
+                            TRANSACTION REFERENCE
+                        </label>
+
+
+                        <div class="input-container">
+
+                            <span class="input-prefix">
+                                #
+                            </span>
+
+                            <input
+                                type="text"
+                                id="transactionReference"
+                                placeholder="Enter your transaction reference"
+                                autocomplete="off"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="field-note">
+                            Your reference is used to verify the transfer.
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                        id="submitBtn"
+                    >
+
+                        <span class="submit-text">
+                            SUBMIT PAYMENT
+                        </span>
+
+                        <span class="submit-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- =================================================
+                     SUCCESS
+                ================================================== -->
+
+                <div
+                    id="successMsg"
+                    class="success-message"
+                    style="display:none;"
+                >
+
+                    <div class="success-icon">
+                        ✓
+                    </div>
+
+                    <div class="success-content">
+
+                        <h3>
+                            Payment submitted.
+                        </h3>
+
+                        <p>
+                            Your payment is now under review.
+                            Access will be granted once your payment
+                            has been approved.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     SECURITY
+                ================================================== -->
+
+                <div class="security">
+
+                    <span class="security-symbol">
+                        ◇
+                    </span>
+
+                    <span>
+                        SECURE PAYMENT VERIFICATION
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         SUPABASE
+    ====================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase.js"></script>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        const form =
+            document.getElementById("paymentForm");
+
+        const errorMsg =
+            document.getElementById("errorMsg");
+
+        const successMsg =
+            document.getElementById("successMsg");
+
+        const submitBtn =
+            document.getElementById("submitBtn");
+
+
+        async function checkUser() {
+
+            const { data, error } =
+                await supabaseClient.auth.getSession();
+
+            if (error || !data.session) {
+
+                window.location.href =
+                    "login.html";
+
+                return null;
+            }
+
+            return data.session.user;
+        }
+
+
+        const copyButton =
+            document.getElementById("copyNumber");
+
+        const vodafoneNumber =
+            document.getElementById("vodafoneNumber");
+
+
+        copyButton.addEventListener("click", async () => {
+
+            try {
+
+                const number =
+                    vodafoneNumber.textContent.trim();
+
+                await navigator.clipboard.writeText(number);
+
+                copyButton.textContent =
+                    "COPIED";
+
+                copyButton.classList.add("copied");
+
+                setTimeout(() => {
+
+                    copyButton.textContent =
+                        "COPY";
+
+                    copyButton.classList.remove("copied");
+
+                }, 2000);
+
+            } catch (error) {
+
+                console.error(
+                    "Copy failed:",
+                    error
+                );
+
+            }
+
+        });
+
+
+        form.addEventListener(
+            "submit",
+            async function(e) {
+
+                e.preventDefault();
+
+                errorMsg.textContent = "";
+
+                errorMsg.classList.remove("show");
+
+
+                const user =
+                    await checkUser();
+
+                if (!user) return;
+
+
+                const transactionReference =
+                    document
+                        .getElementById(
+                            "transactionReference"
+                        )
+                        .value
+                        .trim();
+
+
+                if (!transactionReference) {
+
+                    errorMsg.textContent =
+                        "Please enter your transaction reference.";
+
+                    errorMsg.classList.add("show");
+
+                    return;
+
+                }
+
+
+                submitBtn.disabled = true;
+
+                submitBtn.classList.add("loading");
+
+                submitBtn.innerHTML = `
+                    <span class="spinner"></span>
+                    SUBMITTING...
+                `;
+
+
+                try {
+
+                    const {
+                        data: existingPayment,
+                        error: existingError
+                    } =
+                        await supabaseClient
+                            .from("payments")
+                            .select("id,status")
+                            .eq(
+                                "user_id",
+                                user.id
+                            )
+                            .in(
+                                "status",
+                                [
+                                    "pending",
+                                    "approved"
+                                ]
+                            )
+                            .limit(1)
+                            .maybeSingle();
+
+
+                    if (existingError) {
+
+                        throw existingError;
+
+                    }
+
+
+                    if (
+                        existingPayment?.status ===
+                        "approved"
+                    ) {
+
+                        window.location.href =
+                            "courses/branding-guide/branding-guide.html";
+
+                        return;
+
+                    }
+
+
+                    if (
+                        existingPayment?.status ===
+                        "pending"
+                    ) {
+
+                        errorMsg.textContent =
+                            "Your payment is already under review.";
+
+                        errorMsg.classList.add("show");
+
+                        return;
+
+                    }
+
+
+                    const {
+                        error
+                    } =
+                        await supabaseClient
+                            .from("payments")
+                            .insert({
+
+                                user_id:
+                                    user.id,
+
+                                amount:
+                                    499,
+
+                                currency:
+                                    "EGP",
+
+                                payment_method:
+                                    "vodafone_cash",
+
+                                transaction_reference:
+                                    transactionReference,
+
+                                status:
+                                    "pending"
+
+                            });
+
+
+                    if (error) {
+
+                        throw error;
+
+                    }
+
+
+                    form.style.display =
+                        "none";
+
+                    successMsg.style.display =
+                        "flex";
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Payment submission error:",
+                        error
+                    );
+
+                    errorMsg.textContent =
+                        error.message ||
+                        "Unable to submit payment.";
+
+                    errorMsg.classList.add("show");
+
+
+                } finally {
+
+                    submitBtn.disabled =
+                        false;
+
+                    submitBtn.classList.remove(
+                        "loading"
+                    );
+
+                    submitBtn.innerHTML = `
+                        <span class="submit-text">
+                            SUBMIT PAYMENT
+                        </span>
+
+                        <span class="submit-arrow">
+                            →
+                        </span>
+                    `;
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>

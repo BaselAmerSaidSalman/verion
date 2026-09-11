@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sign In — VÉRION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="Images/1bb08a43-98ad-4419-a72c-c666f49403e0-removebg-preview.png" type="image/png">
+<link rel="stylesheet" href="CSS/login.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="index.html">VÉRION<span>®</span></a>
+  <div class="topnav">
+    <a class="pill" href="signup.html">Create account</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="eyebrow">SIGN IN</div>
+      <h1>Welcome back.</h1>
+      <p class="sub">Enter your details to access your account.</p>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label>EMAIL ADDRESS</label>
+          <input type="email" name="email" id="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label>PASSWORD</label>
+          <input type="password" name="password" id="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn" id="submitBtn" type="submit">SIGN IN</button>
+      </form>
+
+      <div class="switch-line">Don't have an account? <a href="signup.html">Create one</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+```html
+<script>
+const form = document.getElementById("loginForm");
+const errorMsg = document.getElementById("errorMsg");
+const submitBtn = document.getElementById("submitBtn");
+
+async function handleUserRedirect(user) {
+  try {
+    errorMsg.textContent = "";
+
+    // ==============================
+    // 1. Get user profile
+    // ==============================
+    const { data: profile, error: profileError } = await supabaseClient
+      .from("profiles")
+      .select("role, is_banned")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (profileError) {
+      console.error("PROFILE ERROR:", profileError);
+
+      throw new Error(
+        `PROFILE ERROR: ${profileError.message || JSON.stringify(profileError)}`
+      );
+    }
+
+    // ==============================
+    // 2. Check banned account
+    // ==============================
+    if (profile?.is_banned === true) {
+      await supabaseClient.auth.signOut();
+
+      throw new Error(
+        "This account has been suspended."
+      );
+    }
+
+    // ==============================
+    // 3. Admin
+    // ==============================
+    if (profile?.role === "admin") {
+      window.location.href = "dashboard.html";
+      return;
+    }
+
+    // ==============================
+    // 4. Check approved payment
+    // ==============================
+    const {
+      data: payment,
+      error: paymentError
+    } = await supabaseClient
+      .from("payments")
+      .select("id, status")
+      .eq("user_id", user.id)
+      .eq("status", "approved")
+      .limit(1)
+      .maybeSingle();
+
+    if (paymentError) {
+      console.error("PAYMENT ERROR:", paymentError);
+
+      throw new Error(
+        "Unable to check your payment status. Please try again."
+      );
+    }
+
+    // ==============================
+    // 5. Payment approved
+    // ==============================
+    if (payment) {
+      window.location.href = "courses/branding-guide/branding-guide.html";
+      return;
+    }
+
+    // ==============================
+    // 6. No approved payment
+    // ==============================
+    window.location.href = "payment.html";
+
+  } catch (error) {
+    console.error("REDIRECT ERROR:", error);
+
+    errorMsg.textContent =
+      error.message || "Something went wrong.";
+  }
+}
+
+
+// ==========================================
+// AUTO CHECK ONLY IF USER IS ALREADY LOGGED IN
+// ==========================================
+(async function redirectIfLoggedIn() {
+
+  try {
+
+    const {
+      data: sessionData,
+      error: sessionError
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError) {
+      console.error("SESSION ERROR:", sessionError);
+      return;
+    }
+
+    // No existing login → stay on login page
+    if (!sessionData?.session?.user) {
+      return;
+    }
+
+    // Existing login → check account
+    await handleUserRedirect(sessionData.session.user);
+
+  } catch (error) {
+
+    console.error("AUTO LOGIN ERROR:", error);
+
+  }
+
+})();
+
+
+// ==========================================
+// LOGIN FORM
+// ==========================================
+form.addEventListener("submit", async function (e) {
+
+  e.preventDefault();
+
+  errorMsg.textContent = "";
+
+  const email = document
+    .getElementById("email")
+    .value
+    .trim()
+    .toLowerCase();
+
+  const password = document
+    .getElementById("password")
+    .value;
+
+  if (!email || !password) {
+
+    errorMsg.textContent =
+      "Please enter your email and password.";
+
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "SIGNING IN...";
+
+  try {
+
+    // ==============================
+    // Supabase Login
+    // ==============================
+    const {
+      data,
+      error
+    } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      throw error;
+    }
+
+    // ==============================
+    // Redirect based on account/payment
+    // ==============================
+    await handleUserRedirect(data.user);
+
+  } catch (error) {
+
+    console.error("LOGIN ERROR:", error);
+
+    if (
+      error.message &&
+      error.message
+        .toLowerCase()
+        .includes("email not confirmed")
+    ) {
+
+      errorMsg.textContent =
+        "Please confirm your email before signing in.";
+
+    } else {
+
+      errorMsg.textContent =
+        error.message ||
+        "Incorrect email or password.";
+
+    }
+
+  } finally {
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "SIGN IN";
+
+  }
+
+});
+</script>
+
+</body>
+</html>

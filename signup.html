@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Create Account — VÉRION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="Images/1bb08a43-98ad-4419-a72c-c666f49403e0-removebg-preview.png" type="image/png">
+<link rel="stylesheet" href="CSS/signup.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="index.html">VÉRION<span>®</span></a>
+  <div class="topnav">
+    <a href="login.html">Sign in</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="eyebrow">START YOUR JOURNEY</div>
+      <h1>Create account.</h1>
+      <p class="sub">Sign up to get access to your dashboard.</p>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <form id="signupForm">
+        <div class="field">
+          <label>FULL NAME</label>
+          <input type="text" name="name" id="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label>EMAIL ADDRESS</label>
+          <input type="email" name="email" id="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label>PASSWORD</label>
+          <input type="password" name="password" id="password" autocomplete="new-password" minlength="6" required>
+        </div>
+        <div class="field">
+          <label>CONFIRM PASSWORD</label>
+          <input type="password" name="confirm" id="confirm" autocomplete="new-password" minlength="6" required>
+        </div>
+        <button class="btn" id="submitBtn" type="submit">CREATE ACCOUNT</button>
+      </form>
+
+      <div class="switch-line">Already have an account? <a href="login.html">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script>
+(async function redirectIfLoggedIn() {
+  const { data } = await supabaseClient.auth.getSession();
+  if (data.session) {
+    window.location.href = "courses/branding-guide/branding-guide.html";
+  }
+})();
+
+const form = document.getElementById("signupForm");
+const errorMsg = document.getElementById("errorMsg");
+const submitBtn = document.getElementById("submitBtn");
+
+form.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  errorMsg.textContent = "";
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirm").value;
+
+  if (!name) {
+    errorMsg.textContent = "Please enter your full name.";
+    return;
+  }
+
+  if (!email || !email.includes("@")) {
+    errorMsg.textContent = "Please enter a valid email address.";
+    return;
+  }
+
+  if (password.length < 6) {
+    errorMsg.textContent = "Password must be at least 6 characters.";
+    return;
+  }
+
+  if (password !== confirm) {
+    errorMsg.textContent = "Passwords do not match.";
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "CREATING...";
+
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: name
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      window.location.href = "courses/branding-guide/branding-guide.html";
+      return;
+    }
+
+    errorMsg.textContent =
+      "Account created. Please check your email to confirm your account, then sign in.";
+  } catch (error) {
+    console.error("Signup error:", error);
+    errorMsg.textContent = error.message || "Unable to create your account.";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "CREATE ACCOUNT";
+  }
+});
+</script>
+</body>
+</html>

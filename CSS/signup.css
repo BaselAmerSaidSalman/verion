@@ -1,0 +1,954 @@
+/* =========================================================
+   VÉRION — CREATE ACCOUNT
+   LUXURY AUTHENTICATION SYSTEM
+   Black / Ivory / Gold / Editorial
+========================================================= */
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+    --black: #070707;
+    --black-soft: #0c0c0c;
+    --black-card: rgba(18, 18, 18, 0.88);
+
+    --ivory: #f4f1e8;
+    --ivory-soft: #c9c5bb;
+    --muted: #8c8982;
+
+    --gold: #c9a45c;
+    --gold-light: #e0c27a;
+    --gold-dark: #8f6e34;
+
+    --line: rgba(255, 255, 255, 0.09);
+    --line-gold: rgba(201, 164, 92, 0.28);
+
+    --danger: #d77a7a;
+
+    --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            rgba(201, 164, 92, 0.075),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 10% 80%,
+            rgba(255, 255, 255, 0.025),
+            transparent 28%
+        ),
+        var(--black);
+
+    color: var(--ivory);
+
+    font-family:
+        "Tajawal",
+        "Cairo",
+        Arial,
+        sans-serif;
+
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   BACKGROUND ATMOSPHERE
+========================================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.012) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.012) 1px,
+            transparent 1px
+        );
+
+    background-size: 70px 70px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent 85%
+        );
+
+    opacity: 0.35;
+
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+
+    position: fixed;
+
+    width: 520px;
+    height: 520px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: rgba(201, 164, 92, 0.035);
+
+    filter: blur(100px);
+
+    pointer-events: none;
+
+    z-index: -2;
+}
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.topbar {
+    width: 100%;
+
+    height: 82px;
+
+    padding: 0 6vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--line);
+
+    background:
+        rgba(7, 7, 7, 0.72);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    position: relative;
+    z-index: 10;
+}
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.brand {
+    position: relative;
+
+    color: var(--ivory);
+
+    text-decoration: none;
+
+    font-family:
+        "Cairo",
+        sans-serif;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.28em;
+
+    transition:
+        color 0.35s var(--ease),
+        transform 0.35s var(--ease);
+}
+
+.brand span {
+    color: var(--gold);
+
+    font-size: 8px;
+
+    vertical-align: top;
+
+    margin-left: 3px;
+
+    position: relative;
+    top: 2px;
+}
+
+.brand:hover {
+    color: var(--gold-light);
+
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   TOP NAV
+========================================================= */
+
+.topnav a {
+    color: var(--ivory-soft);
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+
+    text-transform: uppercase;
+
+    position: relative;
+
+    transition:
+        color 0.3s ease;
+}
+
+.topnav a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--gold);
+
+    transition:
+        width 0.4s var(--ease);
+}
+
+.topnav a:hover {
+    color: var(--gold-light);
+}
+
+.topnav a:hover::after {
+    width: 100%;
+}
+
+/* =========================================================
+   MAIN WRAPPER
+========================================================= */
+
+.wrap {
+    min-height:
+        calc(100vh - 82px);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding:
+        70px 24px
+        90px;
+}
+
+/* =========================================================
+   AUTH SHELL
+========================================================= */
+
+.auth-shell {
+    width: 100%;
+    max-width: 510px;
+
+    position: relative;
+}
+
+/* Luxury glow behind card */
+
+.auth-shell::before {
+    content: "";
+
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    top: 50%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(201,164,92,0.10),
+            transparent 70%
+        );
+
+    filter: blur(35px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+/* =========================================================
+   AUTH CARD
+========================================================= */
+
+.auth-card {
+    position: relative;
+
+    padding:
+        55px 54px
+        52px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.055),
+            rgba(255,255,255,0.018)
+        );
+
+    border:
+        1px solid var(--line);
+
+    border-radius: 2px;
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    box-shadow:
+        0 40px 100px rgba(0,0,0,0.55),
+        inset 0 1px 0 rgba(255,255,255,0.035);
+
+    animation:
+        cardReveal 0.9s var(--ease) both;
+}
+
+/* top gold detail */
+
+.auth-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    width: 72px;
+    height: 1px;
+
+    transform:
+        translateX(-50%);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold),
+            transparent
+        );
+}
+
+/* subtle corner */
+
+.auth-card::after {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    width: 70px;
+    height: 70px;
+
+    border-right:
+        1px solid var(--line-gold);
+
+    border-bottom:
+        1px solid var(--line-gold);
+
+    opacity: 0.35;
+}
+
+/* =========================================================
+   EYEBROW
+========================================================= */
+
+.eyebrow {
+    color: var(--gold);
+
+    font-size: 10px;
+
+    font-family:
+        "Cairo",
+        sans-serif;
+
+    font-weight: 700;
+
+    letter-spacing: 0.25em;
+
+    margin-bottom: 19px;
+
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.auth-card h1 {
+    color: var(--ivory);
+
+    font-family:
+        "Cairo",
+        sans-serif;
+
+    font-size: clamp(34px, 5vw, 46px);
+
+    line-height: 1.05;
+
+    font-weight: 800;
+
+    letter-spacing: -0.035em;
+
+    margin-bottom: 15px;
+}
+
+/* =========================================================
+   SUBTITLE
+========================================================= */
+
+.sub {
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    margin-bottom: 35px;
+
+    max-width: 340px;
+}
+
+/* =========================================================
+   ERROR MESSAGE
+========================================================= */
+
+.error-msg {
+    min-height: 0;
+
+    color: var(--danger);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    margin-bottom: 0;
+
+    transition:
+        all 0.3s ease;
+}
+
+.error-msg:not(:empty) {
+    margin-bottom: 20px;
+
+    padding:
+        11px 14px;
+
+    border:
+        1px solid rgba(215,122,122,0.22);
+
+    background:
+        rgba(215,122,122,0.045);
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+#signupForm {
+    width: 100%;
+}
+
+/* =========================================================
+   FIELD
+========================================================= */
+
+.field {
+    position: relative;
+
+    margin-bottom: 22px;
+}
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.field label {
+    display: block;
+
+    color: #a8a49b;
+
+    font-size: 9px;
+
+    font-family:
+        "Cairo",
+        sans-serif;
+
+    font-weight: 700;
+
+    letter-spacing: 0.19em;
+
+    margin-bottom: 9px;
+}
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.field input {
+    width: 100%;
+
+    height: 56px;
+
+    padding:
+        0 17px;
+
+    color: var(--ivory);
+
+    background:
+        rgba(255,255,255,0.025);
+
+    border:
+        1px solid rgba(255,255,255,0.10);
+
+    border-radius: 1px;
+
+    outline: none;
+
+    font-family:
+        "Tajawal",
+        sans-serif;
+
+    font-size: 14px;
+
+    transition:
+        border-color 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease,
+        transform 0.35s ease;
+}
+
+.field input::placeholder {
+    color: #55534f;
+}
+
+.field input:hover {
+    background:
+        rgba(255,255,255,0.035);
+
+    border-color:
+        rgba(255,255,255,0.16);
+}
+
+.field input:focus {
+    border-color:
+        rgba(201,164,92,0.62);
+
+    background:
+        rgba(201,164,92,0.025);
+
+    box-shadow:
+        0 0 0 3px rgba(201,164,92,0.055),
+        0 12px 30px rgba(0,0,0,0.18);
+
+    transform:
+        translateY(-1px);
+}
+
+/* =========================================================
+   AUTOFILL
+========================================================= */
+
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--ivory);
+
+    box-shadow:
+        0 0 0 1000px #111 inset;
+
+    transition:
+        background-color 5000s ease-in-out 0s;
+}
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.btn {
+    width: 100%;
+
+    height: 58px;
+
+    margin-top: 8px;
+
+    border: 1px solid var(--gold);
+
+    border-radius: 1px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d6b46a,
+            #b28b45
+        );
+
+    color: #080808;
+
+    font-family:
+        "Cairo",
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.18em;
+
+    cursor: pointer;
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.35s var(--ease),
+        box-shadow 0.35s ease,
+        filter 0.35s ease,
+        opacity 0.3s ease;
+}
+
+/* shine */
+
+.btn::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.35),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition:
+        left 0.65s var(--ease);
+}
+
+.btn:hover::before {
+    left: 140%;
+}
+
+.btn:hover {
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 16px 38px rgba(201,164,92,0.18);
+
+    filter:
+        brightness(1.06);
+}
+
+.btn:active {
+    transform:
+        translateY(0);
+}
+
+.btn:disabled {
+    cursor:
+        not-allowed;
+
+    opacity:
+        0.55;
+
+    transform:
+        none;
+
+    box-shadow:
+        none;
+}
+
+/* =========================================================
+   SWITCH LINE
+========================================================= */
+
+.switch-line {
+    margin-top: 29px;
+
+    text-align: center;
+
+    color: #77746e;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+.switch-line a {
+    color: var(--gold-light);
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    margin-left: 4px;
+
+    position: relative;
+}
+
+.switch-line a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -3px;
+
+    width: 100%;
+    height: 1px;
+
+    background:
+        rgba(201,164,92,0.45);
+
+    transform:
+        scaleX(0);
+
+    transform-origin:
+        right;
+
+    transition:
+        transform 0.35s var(--ease);
+}
+
+.switch-line a:hover::after {
+    transform:
+        scaleX(1);
+
+    transform-origin:
+        left;
+}
+
+/* =========================================================
+   FOCUS ACCESSIBILITY
+========================================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline:
+        1px solid var(--gold-light);
+
+    outline-offset:
+        4px;
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes cardReveal {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(24px)
+            scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .topbar {
+        height: 72px;
+
+        padding:
+            0 24px;
+    }
+
+    .wrap {
+        min-height:
+            calc(100vh - 72px);
+
+        padding:
+            45px 18px
+            60px;
+    }
+
+    .auth-card {
+        padding:
+            44px 32px
+            40px;
+    }
+
+    .auth-card h1 {
+        font-size:
+            36px;
+    }
+
+    .sub {
+        margin-bottom:
+            30px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .topbar {
+        padding:
+            0 20px;
+    }
+
+    .brand {
+        font-size:
+            16px;
+
+        letter-spacing:
+            0.22em;
+    }
+
+    .topnav a {
+        font-size:
+            10px;
+    }
+
+    .wrap {
+        padding:
+            32px 14px
+            45px;
+    }
+
+    .auth-card {
+        padding:
+            38px 23px
+            34px;
+    }
+
+    .eyebrow {
+        font-size:
+            9px;
+
+        letter-spacing:
+            0.20em;
+    }
+
+    .auth-card h1 {
+        font-size:
+            32px;
+
+        letter-spacing:
+            -0.025em;
+    }
+
+    .sub {
+        font-size:
+            13px;
+
+        margin-bottom:
+            27px;
+    }
+
+    .field {
+        margin-bottom:
+            19px;
+    }
+
+    .field input {
+        height:
+            54px;
+    }
+
+    .btn {
+        height:
+            56px;
+
+        font-size:
+            10px;
+    }
+
+    .switch-line {
+        font-size:
+            11px;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+
+        scroll-behavior:
+            auto !important;
+    }
+}

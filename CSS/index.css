@@ -1,0 +1,4303 @@
+/* =========================================================
+   VÉRION — BRANDING LANDING PAGE
+   PREMIUM / LUXURY / EDITORIAL
+========================================================= */
+
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+
+    --bg: #080808;
+    --bg-2: #101010;
+    --bg-3: #141414;
+
+    --ivory: #F5F3EE;
+
+    --gold: #C6A15B;
+    --gold-light: #E6C987;
+    --gold-dim: rgba(198, 161, 91, 0.65);
+
+    --muted: #8A8A8A;
+    --muted-light: #B7B4AD;
+
+    --white-soft: rgba(255,255,255,0.08);
+    --border: rgba(255,255,255,0.10);
+
+    --serif:
+        "Cormorant Garamond",
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    --sans:
+        "Outfit",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+}
+
+
+body {
+    margin: 0;
+    padding: 0;
+
+    background: var(--bg);
+    color: var(--ivory);
+
+    font-family: var(--sans);
+    font-weight: 300;
+
+    letter-spacing: 0.01em;
+
+    overflow-x: hidden;
+}
+
+
+body.menu-open {
+    overflow: hidden;
+}
+
+
+img,
+video {
+    max-width: 100%;
+    display: block;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+button {
+    font-family: inherit;
+}
+
+
+p {
+    margin: 0;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0;
+
+    font-family: var(--serif);
+    font-weight: 500;
+
+    color: var(--ivory);
+
+    line-height: 1.05;
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.wrap {
+    width: min(1180px, calc(100% - 3rem));
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   EYEBROW
+========================================================= */
+
+.eyebrow {
+
+    display: inline-block;
+
+    margin-bottom: 1.5rem;
+
+    color: var(--gold);
+
+    font-family: var(--sans);
+
+    font-size: 0.68rem;
+    font-weight: 500;
+
+    letter-spacing: 0.3em;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+.verion-loader {
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #050505;
+
+    transition:
+        opacity 0.9s ease,
+        visibility 0.9s ease;
+}
+
+
+.verion-loader.hide {
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+
+.loader-content {
+
+    width: min(420px, 80%);
+
+    text-align: center;
+}
+
+
+.loader-logo {
+
+    font-family: var(--serif);
+
+    color: var(--gold);
+
+    font-size: 2.2rem;
+
+    letter-spacing: 0.4em;
+
+    animation:
+        loaderPulse
+        1.8s
+        ease-in-out
+        infinite;
+}
+
+
+.loader-line {
+
+    width: 100%;
+    height: 1px;
+
+    margin-top: 2rem;
+
+    overflow: hidden;
+
+    background:
+        rgba(198,161,91,0.15);
+}
+
+
+.loader-progress {
+
+    width: 0%;
+    height: 100%;
+
+    background: var(--gold);
+
+    animation:
+        loaderProgress
+        1.7s
+        ease
+        forwards;
+}
+
+
+.loader-text {
+
+    margin-top: 1.2rem;
+
+    color: #666;
+
+    font-size: 0.55rem;
+
+    letter-spacing: 0.3em;
+}
+
+
+@keyframes loaderProgress {
+
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+
+}
+
+
+@keyframes loaderPulse {
+
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.site-header {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 1000;
+
+    background: transparent;
+
+    border-bottom:
+        1px solid transparent;
+
+    transition:
+        background 0.4s ease,
+        backdrop-filter 0.4s ease,
+        border-color 0.4s ease;
+}
+
+
+.site-header.is-scrolled {
+
+    background:
+        rgba(8,8,8,0.78);
+
+    backdrop-filter:
+        blur(18px);
+
+    -webkit-backdrop-filter:
+        blur(18px);
+
+    border-bottom-color:
+        var(--border);
+}
+
+
+.site-nav {
+
+    width:
+        min(1280px, calc(100% - 3rem));
+
+    min-height: 5.5rem;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 2rem;
+}
+
+
+.logo {
+
+    color: var(--gold);
+
+    font-family: var(--serif);
+
+    font-size: 1.5rem;
+
+    letter-spacing: 0.35em;
+}
+
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 2rem;
+}
+
+
+.nav-links a {
+
+    position: relative;
+
+    color:
+        rgba(245,243,238,0.72);
+
+    font-size: 0.68rem;
+
+    letter-spacing: 0.17em;
+
+    text-transform: uppercase;
+
+    transition:
+        color 0.3s ease;
+}
+
+
+.nav-links a:hover {
+
+    color: var(--ivory);
+}
+
+
+.nav-cta {
+
+    padding:
+        0.7rem 1.1rem;
+
+    border:
+        1px solid var(--gold);
+
+    color:
+        var(--gold) !important;
+}
+
+
+.nav-cta:hover {
+
+    background: var(--gold);
+
+    color:
+        #080808 !important;
+}
+
+
+.nav-toggle {
+
+    display: none;
+
+    width: 2.5rem;
+    height: 2.5rem;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+
+.nav-toggle span {
+
+    display: block;
+
+    width: 1.4rem;
+    height: 1px;
+
+    margin:
+        0.35rem
+        0
+        0
+        auto;
+
+    background:
+        var(--ivory);
+
+    transition:
+        transform 0.3s ease;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.vx-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 3.2rem;
+
+    padding:
+        0.9rem 1.7rem;
+
+    border:
+        1px solid transparent;
+
+    font-size: 0.68rem;
+
+    font-weight: 500;
+
+    letter-spacing: 0.18em;
+
+    text-transform: uppercase;
+
+    transition:
+        background 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease,
+        transform 0.4s ease;
+}
+
+
+.vx-btn:hover {
+
+    transform:
+        translateY(-2px);
+}
+
+
+.vx-btn-gold {
+
+    background:
+        var(--gold);
+
+    color:
+        #080808;
+
+    border-color:
+        var(--gold);
+}
+
+
+.vx-btn-gold:hover {
+
+    background:
+        transparent;
+
+    color:
+        var(--gold);
+}
+
+
+.vx-btn-ghost {
+
+    background:
+        transparent;
+
+    color:
+        var(--ivory);
+
+    border-color:
+        rgba(255,255,255,0.18);
+}
+
+
+.vx-btn-ghost:hover {
+
+    border-color:
+        var(--gold);
+
+    color:
+        var(--gold);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+
+    position: relative;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    padding:
+        8rem 0
+        6rem;
+}
+
+
+.hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+            circle at 75% 35%,
+            rgba(198,161,91,0.10),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 15% 70%,
+            rgba(255,255,255,0.025),
+            transparent 25%
+        );
+}
+
+
+.hero-grid {
+
+    position: absolute;
+
+    inset: 0;
+
+    opacity: 0.15;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255,255,255,0.035)
+            1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.035)
+            1px,
+            transparent 1px
+        );
+
+    background-size:
+        90px 90px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent
+        );
+}
+
+
+.hero-glow {
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    right: -180px;
+    top: 15%;
+
+    border-radius: 50%;
+
+    background:
+        rgba(198,161,91,0.05);
+
+    filter:
+        blur(80px);
+}
+
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width:
+        min(1180px, calc(100% - 3rem));
+
+    margin: auto;
+}
+
+
+.hero h1 {
+
+    max-width: 900px;
+
+    font-size:
+        clamp(4rem, 10vw, 8.5rem);
+
+    line-height:
+        0.88;
+
+    letter-spacing:
+        -0.045em;
+}
+
+
+.hero h1 em {
+
+    color: var(--gold);
+
+    font-style: italic;
+}
+
+
+.hero-lead {
+
+    max-width: 37rem;
+
+    margin:
+        2rem 0
+        2.5rem;
+
+    color:
+        var(--muted-light);
+
+    font-size:
+        1.05rem;
+}
+
+
+.hero-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.8rem;
+}
+
+
+.hero-bottom {
+
+    position: absolute;
+
+    z-index: 2;
+
+    bottom: 2.2rem;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width:
+        min(1180px, calc(100% - 3rem));
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 1rem;
+
+    color: #777;
+
+    font-size: 0.55rem;
+
+    letter-spacing: 0.25em;
+}
+
+
+.hero-line {
+
+    width: 100px;
+
+    height: 1px;
+
+    background:
+        rgba(198,161,91,0.35);
+}
+
+
+/* =========================================================
+   STATEMENT
+========================================================= */
+
+.statement {
+
+    padding:
+        9rem 0;
+
+    border-top:
+        1px solid var(--border);
+}
+
+
+.statement-inner {
+
+    max-width: 55rem;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+
+.statement h2 {
+
+    font-size:
+        clamp(2.5rem, 5vw, 5rem);
+
+    font-style: italic;
+
+    font-weight: 400;
+
+    line-height: 1.02;
+}
+
+
+.statement p {
+
+    max-width: 45rem;
+
+    margin:
+        2rem auto 0;
+
+    font-size: 1.05rem;
+}
+
+
+/* =========================================================
+   SECTION HEAD
+========================================================= */
+
+.section-head {
+
+    max-width: 48rem;
+
+    margin-bottom: 5rem;
+}
+
+
+.section-head.center {
+
+    margin-left: auto;
+    margin-right: auto;
+
+    text-align: center;
+}
+
+
+.section-head h2 {
+
+    font-size:
+        clamp(3rem, 6vw, 5.5rem);
+
+    letter-spacing:
+        -0.04em;
+}
+
+
+.section-head h2 span {
+
+    color: var(--gold);
+}
+
+
+.section-sub {
+
+    margin-top: 1.5rem;
+
+    font-size: 1rem;
+}
+
+
+/* =========================================================
+   BRANDING SECTION
+========================================================= */
+
+.branding-section {
+
+    padding:
+        9rem 0;
+
+    border-top:
+        1px solid var(--border);
+}
+
+
+.branding-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    border-top:
+        1px solid var(--border);
+
+    border-left:
+        1px solid var(--border);
+}
+
+
+.branding-card {
+
+    min-height: 300px;
+
+    padding: 2.5rem;
+
+    border-right:
+        1px solid var(--border);
+
+    border-bottom:
+        1px solid var(--border);
+
+    transition:
+        background 0.4s ease,
+        transform 0.4s ease;
+}
+
+
+.branding-card:hover {
+
+    background:
+        rgba(198,161,91,0.035);
+
+    transform:
+        translateY(-4px);
+}
+
+
+.card-number {
+
+    display: block;
+
+    margin-bottom: 3rem;
+
+    color: var(--gold);
+
+    font-size: 0.65rem;
+
+    letter-spacing: 0.2em;
+}
+
+
+.branding-card h3 {
+
+    margin-bottom: 1rem;
+
+    font-size: 2.1rem;
+}
+
+
+.branding-card p {
+
+    font-size: 0.9rem;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   ICONS SECTION
+========================================================= */
+
+.icons-section {
+
+    padding:
+        9rem 0;
+
+    background:
+        var(--bg-2);
+}
+
+
+.brand-showcase {
+
+    border-top:
+        1px solid var(--border);
+}
+
+
+.brand-row {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 4rem;
+
+    padding:
+        3.5rem 0;
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.brand-name {
+
+    font-family:
+        var(--sans);
+
+    font-size:
+        clamp(2.5rem, 6vw, 6rem);
+
+    font-weight: 600;
+
+    letter-spacing:
+        -0.06em;
+
+    color:
+        rgba(245,243,238,0.9);
+}
+
+
+.brand-description {
+
+    display: grid;
+
+    grid-template-columns:
+        40px 1fr;
+
+    gap: 1rem;
+}
+
+
+.brand-description span {
+
+    color:
+        var(--gold);
+
+    font-size:
+        0.65rem;
+
+    letter-spacing:
+        0.15em;
+}
+
+
+.brand-description p {
+
+    max-width:
+        32rem;
+
+    font-size:
+        0.95rem;
+}
+
+
+/* =========================================================
+   BIG STATEMENT
+========================================================= */
+
+.big-statement {
+
+    padding:
+        11rem 0;
+
+    border-top:
+        1px solid var(--border);
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.big-statement-inner {
+
+    max-width:
+        900px;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+
+.big-statement h2 {
+
+    font-size:
+        clamp(3.2rem, 7vw, 7rem);
+
+    line-height:
+        0.95;
+
+    letter-spacing:
+        -0.045em;
+}
+
+
+.big-statement h2 span {
+
+    color:
+        var(--gold);
+
+    font-style:
+        italic;
+}
+
+
+.big-statement p {
+
+    max-width:
+        40rem;
+
+    margin:
+        2rem auto 0;
+
+    font-size:
+        1.05rem;
+}
+
+
+/* =========================================================
+   PILLARS
+========================================================= */
+
+.pillars-section {
+
+    padding:
+        9rem 0;
+}
+
+
+.pillars-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    border-top:
+        1px solid var(--border);
+
+    border-left:
+        1px solid var(--border);
+}
+
+
+.pillar {
+
+    padding:
+        3rem;
+
+    min-height:
+        330px;
+
+    border-right:
+        1px solid var(--border);
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.pillar-top {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    margin-bottom:
+        4rem;
+
+    color:
+        var(--gold);
+
+    font-size:
+        0.6rem;
+
+    letter-spacing:
+        0.2em;
+}
+
+
+.pillar h3 {
+
+    margin-bottom:
+        1rem;
+
+    font-size:
+        2.6rem;
+}
+
+
+.pillar p {
+
+    max-width:
+        28rem;
+
+    font-size:
+        0.9rem;
+}
+
+
+/* =========================================================
+   COMMUNITY
+========================================================= */
+
+.community-section {
+
+    padding:
+        8rem 0;
+}
+
+
+.community-card {
+
+    position:
+        relative;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1.2fr 0.8fr;
+
+    gap:
+        4rem;
+
+    padding:
+        5rem;
+
+    overflow:
+        hidden;
+
+    border:
+        1px solid
+        rgba(198,161,91,0.28);
+
+    background:
+
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(198,161,91,0.12),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.045),
+            rgba(255,255,255,0.015)
+        );
+}
+
+
+.community-content {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+}
+
+
+.community-content h2 {
+
+    font-size:
+        clamp(3rem, 6vw, 5.5rem);
+
+    line-height:
+        0.95;
+
+    letter-spacing:
+        -0.045em;
+}
+
+
+.community-content h2 span {
+
+    color:
+        var(--gold);
+}
+
+
+.community-content p {
+
+    max-width:
+        38rem;
+
+    margin-top:
+        1.5rem;
+
+    font-size:
+        0.95rem;
+}
+
+
+.community-content .vx-btn {
+
+    margin-top:
+        2rem;
+}
+
+
+.community-mark {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    min-height:
+        350px;
+}
+
+
+.community-circle {
+
+    width:
+        190px;
+
+    height:
+        190px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        1px solid
+        rgba(198,161,91,0.45);
+
+    border-radius:
+        50%;
+
+    color:
+        var(--gold);
+
+    font-family:
+        var(--serif);
+
+    font-size:
+        7rem;
+
+    font-style:
+        italic;
+}
+
+
+.community-mark > span {
+
+    margin-top:
+        1.5rem;
+
+    color:
+        #777;
+
+    font-size:
+        0.55rem;
+
+    letter-spacing:
+        0.25em;
+}
+
+
+/* =========================================================
+   GUIDE SECTION
+========================================================= */
+
+.guide-section {
+
+    padding:
+        9rem 0;
+
+    background:
+        var(--bg-2);
+}
+
+
+.guide-header {
+
+    max-width:
+        55rem;
+
+    margin:
+        0 auto 5rem;
+
+    text-align:
+        center;
+}
+
+
+.guide-header h2 {
+
+    font-size:
+        clamp(3.5rem, 7vw, 7rem);
+
+    line-height:
+        0.9;
+
+    letter-spacing:
+        -0.05em;
+}
+
+
+.guide-header h2 span {
+
+    color:
+        var(--gold);
+
+    font-style:
+        italic;
+}
+
+
+.guide-header p {
+
+    max-width:
+        38rem;
+
+    margin:
+        2rem auto 0;
+
+    font-size:
+        1rem;
+}
+
+
+/* =========================================================
+   OFFER CARD
+========================================================= */
+
+.offer-card {
+
+    position:
+        relative;
+
+    max-width:
+        1050px;
+
+    margin:
+        auto;
+
+    padding:
+        4rem;
+
+    border:
+        1px solid
+        rgba(198,161,91,0.25);
+
+    background:
+
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(198,161,91,0.10),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.05),
+            rgba(255,255,255,0.015)
+        );
+
+    box-shadow:
+        0 40px 100px
+        rgba(0,0,0,0.4);
+}
+
+
+.offer-top {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        flex-start;
+
+    gap:
+        3rem;
+}
+
+
+.offer-label {
+
+    display:
+        block;
+
+    margin-bottom:
+        1.2rem;
+
+    color:
+        var(--gold);
+
+    font-size:
+        0.6rem;
+
+    letter-spacing:
+        0.25em;
+}
+
+
+.offer-top h3 {
+
+    font-size:
+        clamp(2.5rem, 5vw, 4.5rem);
+
+    line-height:
+        0.95;
+}
+
+
+.price {
+
+    display:
+        flex;
+
+    align-items:
+        flex-start;
+
+    color:
+        var(--gold-light);
+
+    line-height:
+        0.8;
+}
+
+
+.price .currency {
+
+    margin-top:
+        0.7rem;
+
+    font-size:
+        1.3rem;
+}
+
+
+.price strong {
+
+    font-family:
+        var(--serif);
+
+    font-size:
+        clamp(5rem, 9vw, 8rem);
+
+    font-weight:
+        500;
+
+    letter-spacing:
+        -0.06em;
+}
+
+
+.price sup {
+
+    margin-top:
+        0.7rem;
+
+    font-size:
+        1.4rem;
+}
+
+
+.offer-divider {
+
+    width:
+        100%;
+
+    height:
+        1px;
+
+    margin:
+        3rem 0;
+
+    background:
+        var(--border);
+}
+
+
+.offer-body {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:
+        4rem;
+}
+
+
+.offer-message > span {
+
+    color:
+        var(--gold);
+
+    font-size:
+        0.6rem;
+
+    letter-spacing:
+        0.25em;
+}
+
+
+.offer-message h4 {
+
+    margin-top:
+        1rem;
+
+    font-size:
+        2rem;
+}
+
+
+.offer-message p {
+
+    margin-top:
+        1rem;
+
+    font-size:
+        0.9rem;
+}
+
+
+.offer-points {
+
+    border-top:
+        1px solid var(--border);
+}
+
+
+.offer-points div {
+
+    padding:
+        1rem 0;
+
+    border-bottom:
+        1px solid var(--border);
+
+    color:
+        #d0d0d0;
+
+    font-size:
+        0.8rem;
+}
+
+
+.offer-points span {
+
+    display:
+        inline-block;
+
+    width:
+        2.5rem;
+
+    color:
+        var(--gold);
+
+    font-size:
+        0.6rem;
+}
+
+
+.offer-button {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        1rem;
+
+    width:
+        100%;
+
+    margin-top:
+        3rem;
+
+    padding:
+        1.2rem;
+
+    background:
+        linear-gradient(
+            110deg,
+            var(--gold),
+            var(--gold-light)
+        );
+
+    color:
+        #080808;
+
+    font-size:
+        0.7rem;
+
+    font-weight:
+        600;
+
+    letter-spacing:
+        0.18em;
+
+    text-transform:
+        uppercase;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.offer-button span {
+
+    font-size:
+        1.2rem;
+
+    transition:
+        transform 0.3s ease;
+}
+
+
+.offer-button:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 15px 50px
+        rgba(198,161,91,0.18);
+}
+
+
+.offer-button:hover span {
+
+    transform:
+        translateX(5px);
+}
+
+
+.offer-note {
+
+    margin-top:
+        1rem;
+
+    text-align:
+        center;
+
+    color:
+        #666;
+
+    font-size:
+        0.6rem;
+
+    letter-spacing:
+        0.15em;
+}
+
+
+/* =========================================================
+   FINALE
+========================================================= */
+
+.finale {
+
+    padding:
+        11rem 0;
+
+    border-top:
+        1px solid var(--border);
+}
+
+
+.finale-inner {
+
+    max-width:
+        900px;
+
+    margin:
+        auto;
+
+    text-align:
+        center;
+}
+
+
+.finale h2 {
+
+    font-size:
+        clamp(3.5rem, 7vw, 7rem);
+
+    line-height:
+        0.9;
+
+    letter-spacing:
+        -0.05em;
+}
+
+
+.finale h2 em {
+
+    color:
+        var(--gold);
+
+    font-style:
+        italic;
+}
+
+
+.finale p {
+
+    max-width:
+        38rem;
+
+    margin:
+        2rem auto 2.5rem;
+
+    font-size:
+        1rem;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.site-footer {
+
+    padding:
+        4rem 0 2rem;
+
+    border-top:
+        1px solid var(--border);
+
+    background:
+        #050505;
+}
+
+
+.footer-inner {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+}
+
+
+.footer-logo {
+
+    color:
+        var(--gold);
+
+    font-family:
+        var(--serif);
+
+    font-size:
+        1.8rem;
+
+    letter-spacing:
+        0.35em;
+}
+
+
+.footer-inner > p {
+
+    margin-top:
+        0.7rem;
+
+    font-size:
+        0.8rem;
+}
+
+
+.footer-links {
+
+    display:
+        flex;
+
+    flex-wrap:
+        wrap;
+
+    gap:
+        1.5rem;
+
+    margin-top:
+        2rem;
+}
+
+
+.footer-links a {
+
+    color:
+        #888;
+
+    font-size:
+        0.6rem;
+
+    letter-spacing:
+        0.16em;
+
+    text-transform:
+        uppercase;
+
+    transition:
+        color 0.3s ease;
+}
+
+
+.footer-links a:hover {
+
+    color:
+        var(--gold);
+}
+
+
+.footer-bottom {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    gap:
+        2rem;
+
+    margin-top:
+        4rem;
+
+    padding-top:
+        1.5rem;
+
+    border-top:
+        1px solid var(--border);
+
+    color:
+        #555;
+
+    font-size:
+        0.55rem;
+
+    letter-spacing:
+        0.12em;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+
+        position:
+            fixed;
+
+        inset:
+            5.5rem 0 0;
+
+        display:
+            flex;
+
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+
+        justify-content:
+            flex-start;
+
+        gap:
+            2rem;
+
+        padding:
+            3rem 1.5rem;
+
+        background:
+            rgba(8,8,8,0.97);
+
+        backdrop-filter:
+            blur(20px);
+
+        transform:
+            translateX(100%);
+
+        transition:
+            transform 0.4s ease;
+    }
+
+
+    .nav-links.active {
+
+        transform:
+            translateX(0);
+    }
+
+
+    .nav-toggle {
+
+        display:
+            block;
+    }
+
+
+    .branding-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .brand-row {
+
+        grid-template-columns:
+            1fr;
+
+        gap:
+            2rem;
+    }
+
+
+    .community-card {
+
+        grid-template-columns:
+            1fr;
+
+        padding:
+            3rem 2rem;
+    }
+
+
+    .community-mark {
+
+        min-height:
+            250px;
+    }
+
+
+    .offer-body {
+
+        grid-template-columns:
+            1fr;
+
+        gap:
+            3rem;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .wrap,
+    .hero-content,
+    .hero-bottom {
+
+        width:
+            min(100% - 2rem, 1180px);
+    }
+
+
+    .site-nav {
+
+        width:
+            calc(100% - 2rem);
+    }
+
+
+    .hero {
+
+        min-height:
+            90vh;
+
+        padding:
+            8rem 0 5rem;
+    }
+
+
+    .hero h1 {
+
+        font-size:
+            clamp(3.5rem, 17vw, 6rem);
+    }
+
+
+    .hero-lead {
+
+        font-size:
+            0.95rem;
+    }
+
+
+    .hero-actions {
+
+        flex-direction:
+            column;
+
+        align-items:
+            stretch;
+    }
+
+
+    .hero-actions .vx-btn {
+
+        width:
+            100%;
+    }
+
+
+    .hero-bottom {
+
+        display:
+            none;
+    }
+
+
+    .statement,
+    .branding-section,
+    .icons-section,
+    .pillars-section,
+    .community-section,
+    .guide-section,
+    .finale {
+
+        padding:
+            6rem 0;
+    }
+
+
+    .branding-grid {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .branding-card {
+
+        min-height:
+            auto;
+
+        padding:
+            2rem;
+    }
+
+
+    .pillars-grid {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .pillar {
+
+        min-height:
+            auto;
+
+        padding:
+            2rem;
+    }
+
+
+    .community-circle {
+
+        width:
+            150px;
+
+        height:
+            150px;
+
+        font-size:
+            5rem;
+    }
+
+
+    .offer-card {
+
+        padding:
+            2rem 1.3rem;
+    }
+
+
+    .offer-top {
+
+        flex-direction:
+            column;
+
+        gap:
+            2rem;
+    }
+
+
+    .price strong {
+
+        font-size:
+            6rem;
+    }
+
+
+    .footer-bottom {
+
+        flex-direction:
+            column;
+
+        gap:
+            1rem;
+    }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+:focus-visible {
+
+    outline:
+        1px solid var(--gold);
+
+    outline-offset:
+        4px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   VÉRION — $1,000 → $100 FOUNDING OFFER
+========================================================= */
+
+.verion-offers {
+    --offer-bg: #070707;
+    --offer-card: #0d0d0d;
+    --offer-border: rgba(255, 255, 255, 0.10);
+    --offer-text: #f5f5f5;
+    --offer-muted: #9a9a9a;
+    --offer-gold: #d4af6a;
+    --offer-gold-light: #f1d79a;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(212, 175, 106, 0.08),
+            transparent 35%
+        ),
+        var(--offer-bg);
+
+    color: var(--offer-text);
+    padding: 130px 20px;
+    font-family: inherit;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.offer-container {
+    width: min(1180px, 100%);
+    margin: auto;
+}
+
+
+/* =========================================================
+   OFFER HEADING
+========================================================= */
+
+.offer-heading {
+    max-width: 780px;
+    margin: 0 auto 70px;
+    text-align: center;
+}
+
+.offer-eyebrow,
+.card-label {
+    display: inline-block;
+
+    color: var(--offer-gold);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+}
+
+.offer-heading h2 {
+    margin: 0;
+
+    font-size: clamp(42px, 6vw, 76px);
+
+    line-height: 0.98;
+
+    letter-spacing: -3px;
+
+    font-weight: 600;
+}
+
+.offer-heading h2 span {
+    display: block;
+
+    background: linear-gradient(
+        110deg,
+        #ffffff,
+        var(--offer-gold-light)
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+.offer-heading p {
+    max-width: 620px;
+
+    margin: 28px auto 0;
+
+    color: var(--offer-muted);
+
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   FOUNDING CARD
+========================================================= */
+
+.founding-section {
+    padding-top: 70px;
+}
+
+.founding-card {
+    position: relative;
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 65px;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(212, 175, 106, 0.10),
+            rgba(255, 255, 255, 0.025)
+        );
+
+    border: 1px solid rgba(212, 175, 106, 0.28);
+
+    box-shadow:
+        0 50px 120px rgba(0, 0, 0, 0.55);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   GOLD ATMOSPHERE
+========================================================= */
+
+.founding-card::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(212, 175, 106, 0.12),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 0% 100%,
+            rgba(212, 175, 106, 0.05),
+            transparent 30%
+        );
+}
+
+
+/* =========================================================
+   FOUNDING BADGE
+========================================================= */
+
+.founding-badge {
+    position: relative;
+
+    display: inline-block;
+
+    padding: 9px 15px;
+
+    margin-bottom: 35px;
+
+    border: 1px solid rgba(212, 175, 106, 0.4);
+
+    border-radius: 50px;
+
+    color: var(--offer-gold-light);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    background: rgba(212, 175, 106, 0.06);
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.founding-content {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 0.9fr 1.1fr;
+
+    gap: 70px;
+}
+
+
+/* =========================================================
+   LEFT SIDE
+========================================================= */
+
+.founding-left {
+    position: relative;
+}
+
+.founding-left h3 {
+    margin: 0;
+
+    font-size: clamp(42px, 5vw, 68px);
+
+    line-height: 1;
+
+    letter-spacing: -3px;
+
+    font-weight: 500;
+}
+
+.founding-left h3 span {
+    color: var(--offer-gold);
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.founding-description {
+    max-width: 450px;
+
+    color: var(--offer-muted);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    margin: 28px 0 35px;
+}
+
+
+/* =========================================================
+   REGULAR VALUE
+========================================================= */
+
+.saving {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.saving span {
+    color: var(--offer-muted);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+.saving del {
+    color: #777;
+
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   $100 PRICE
+========================================================= */
+
+.founder-price {
+    display: flex;
+
+    align-items: flex-start;
+
+    margin-top: 5px;
+
+    color: var(--offer-gold-light);
+}
+
+.founder-price span {
+    font-size: 25px;
+
+    margin-top: 13px;
+}
+
+.founder-price strong {
+    font-size: 100px;
+
+    line-height: 1;
+
+    letter-spacing: -7px;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   SAVINGS TEXT
+========================================================= */
+
+.save-text {
+    color: #a8a8a8;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    margin-top: 10px;
+}
+
+
+/* =========================================================
+   RIGHT SIDE — BUILD LIST
+========================================================= */
+
+.build-list {
+    position: relative;
+
+    border-top: 1px solid var(--offer-border);
+}
+
+.build-item {
+    display: grid;
+
+    grid-template-columns: 40px 1fr;
+
+    gap: 20px;
+
+    padding: 25px 0;
+
+    border-bottom: 1px solid var(--offer-border);
+}
+
+.build-item > span {
+    color: var(--offer-gold);
+
+    font-size: 11px;
+}
+
+.build-item h4 {
+    margin: 0 0 7px;
+
+    font-size: 16px;
+
+    font-weight: 600;
+}
+
+.build-item p {
+    margin: 0;
+
+    color: var(--offer-muted);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   FOUNDING SPOTS
+========================================================= */
+
+.spots {
+    position: relative;
+
+    margin-top: 55px;
+
+    padding-top: 30px;
+
+    border-top: 1px solid var(--offer-border);
+}
+
+.spots-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+}
+
+.spots-header span {
+    color: var(--offer-muted);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+.spots-header strong {
+    color: var(--offer-gold-light);
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   PROGRESS BAR
+========================================================= */
+
+.progress-track {
+    width: 100%;
+
+    height: 5px;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.progress-bar {
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        var(--offer-gold),
+        var(--offer-gold-light)
+    );
+
+    transition: width 1s ease;
+}
+
+.spots p {
+    color: #777;
+
+    font-size: 11px;
+
+    margin-top: 12px;
+}
+
+
+/* =========================================================
+   CLAIM BUTTON
+========================================================= */
+
+.founding-button {
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 25px;
+
+    width: 100%;
+
+    margin-top: 35px;
+
+    padding: 20px 28px;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    color: #080808;
+
+    background: linear-gradient(
+        110deg,
+        var(--offer-gold),
+        var(--offer-gold-light)
+    );
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.founding-button span {
+    font-size: 18px;
+
+    transition: transform 0.3s ease;
+}
+
+.founding-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 45px rgba(212, 175, 106, 0.18);
+}
+
+.founding-button:hover span {
+    transform: translateX(6px);
+}
+
+
+/* =========================================================
+   LIMITED NOTE
+========================================================= */
+
+.limited-note {
+    position: relative;
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    margin-top: 18px;
+}
+
+
+/* =========================================================
+   REVEAL ANIMATION
+========================================================= */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .verion-offers {
+        padding: 90px 16px;
+    }
+
+    .offer-heading {
+        margin-bottom: 45px;
+    }
+
+    .offer-heading h2 {
+        letter-spacing: -2px;
+    }
+
+    .founding-card {
+        padding: 32px 22px;
+
+        border-radius: 22px;
+    }
+
+    .founding-content {
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+    }
+
+    .founder-price strong {
+        font-size: 85px;
+    }
+
+    .spots-header {
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 500px) {
+
+    .verion-offers {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .offer-heading h2 {
+        font-size: 42px;
+
+        letter-spacing: -2px;
+    }
+
+    .offer-heading p {
+        font-size: 15px;
+    }
+
+    .founding-card {
+        padding: 28px 18px;
+
+        border-radius: 20px;
+    }
+
+    .founding-left h3 {
+        font-size: 43px;
+
+        letter-spacing: -2px;
+    }
+
+    .founder-price strong {
+        font-size: 75px;
+    }
+
+    .founder-price span {
+        font-size: 22px;
+
+        margin-top: 10px;
+    }
+
+    .build-item {
+        grid-template-columns: 30px 1fr;
+
+        gap: 15px;
+
+        padding: 22px 0;
+    }
+
+    .build-item h4 {
+        font-size: 15px;
+    }
+
+    .build-item p {
+        font-size: 12px;
+    }
+
+    .spots-header {
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+    .founding-button {
+        padding: 18px 15px;
+
+        font-size: 10px;
+
+        gap: 12px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   VÉRION — PREMIUM LUXURY MOTION SYSTEM
+   Editorial / Luxury / Smooth / Minimal
+========================================================= */
+
+
+/* =========================================================
+   GLOBAL SMOOTHNESS
+========================================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+
+/* =========================================================
+   PAGE LOADED — HERO
+========================================================= */
+
+body.page-loaded .hero-content {
+    animation:
+        luxuryHeroIn
+        1.4s
+        cubic-bezier(.16,1,.3,1)
+        both;
+}
+
+@keyframes luxuryHeroIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+        filter: blur(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+
+/* =========================================================
+   HERO ATMOSPHERE
+========================================================= */
+
+.hero-glow {
+    transition:
+        transform 1.2s cubic-bezier(.16,1,.3,1);
+
+    will-change: transform;
+}
+
+.hero-grid {
+    transition:
+        transform 1.5s cubic-bezier(.16,1,.3,1);
+
+    will-change: transform;
+}
+
+
+/* =========================================================
+   GOLD SHIMMER
+========================================================= */
+
+.gold-shimmer {
+    background:
+        linear-gradient(
+            110deg,
+            var(--gold),
+            var(--gold-light),
+            #fff4d1,
+            var(--gold),
+            var(--gold-light)
+        );
+
+    background-size: 250% 100%;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        goldTextFlow
+        6s
+        ease-in-out
+        infinite;
+}
+
+@keyframes goldTextFlow {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* =========================================================
+   UNIVERSAL REVEAL SYSTEM
+========================================================= */
+
+.reveal,
+.branding-card,
+.brand-row,
+.pillar,
+.community-card,
+.offer-card,
+.offer-heading,
+.founding-card,
+.founding-badge,
+.founding-left,
+.founding-right,
+.build-item,
+.spots,
+.founding-button,
+.limited-note,
+.finale-inner {
+
+    opacity: 0;
+
+    transform:
+        translateY(55px);
+
+    filter:
+        blur(8px);
+
+    transition:
+        opacity 1.1s cubic-bezier(.16,1,.3,1),
+        transform 1.1s cubic-bezier(.16,1,.3,1),
+        filter 1.1s cubic-bezier(.16,1,.3,1);
+
+    transition-delay:
+        var(--delay, 0ms);
+
+    will-change:
+        opacity,
+        transform,
+        filter;
+}
+
+
+/* =========================================================
+   VISIBLE STATE
+========================================================= */
+
+.reveal.is-visible,
+.branding-card.is-visible,
+.brand-row.is-visible,
+.pillar.is-visible,
+.community-card.is-visible,
+.offer-card.is-visible,
+.offer-heading.is-visible,
+.founding-card.is-visible,
+.founding-badge.is-visible,
+.founding-left.is-visible,
+.founding-right.is-visible,
+.build-item.is-visible,
+.spots.is-visible,
+.founding-button.is-visible,
+.limited-note.is-visible,
+.finale-inner.is-visible {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+
+    filter:
+        blur(0);
+}
+
+
+/* =========================================================
+   BRANDING CARDS
+========================================================= */
+
+.branding-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.branding-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.045),
+            transparent
+        );
+
+    transform:
+        skewX(-20deg);
+
+    transition:
+        left 1s cubic-bezier(.16,1,.3,1);
+
+    pointer-events:
+        none;
+}
+
+.branding-card:hover::before {
+    left: 140%;
+}
+
+.branding-card:hover {
+
+    box-shadow:
+        0 25px 70px
+        rgba(0,0,0,.22);
+}
+
+
+/* =========================================================
+   CARD NUMBER
+========================================================= */
+
+.card-number {
+
+    transition:
+        transform .5s cubic-bezier(.16,1,.3,1),
+        letter-spacing .5s ease;
+}
+
+.branding-card:hover .card-number {
+
+    transform:
+        translateX(5px);
+
+    letter-spacing:
+        .35em;
+}
+
+
+/* =========================================================
+   ICONIC BRAND ROWS
+========================================================= */
+
+.brand-row {
+    position: relative;
+}
+
+.brand-row::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -1px;
+
+    width: 0;
+    height: 1px;
+
+    background:
+        var(--gold);
+
+    transition:
+        width .8s cubic-bezier(.16,1,.3,1);
+}
+
+.brand-row:hover::after {
+    width: 100%;
+}
+
+.brand-name {
+
+    transition:
+        transform .7s cubic-bezier(.16,1,.3,1),
+        letter-spacing .7s cubic-bezier(.16,1,.3,1),
+        color .5s ease;
+}
+
+.brand-row:hover .brand-name {
+
+    transform:
+        translateX(12px);
+
+    letter-spacing:
+        -.045em;
+
+    color:
+        var(--gold);
+}
+
+
+/* =========================================================
+   PILLARS
+========================================================= */
+
+.pillar {
+
+    position: relative;
+    overflow: hidden;
+}
+
+.pillar::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 2px;
+    height: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            var(--gold),
+            transparent
+        );
+
+    transition:
+        height .8s cubic-bezier(.16,1,.3,1);
+}
+
+.pillar:hover::before {
+    height: 100%;
+}
+
+.pillar h3 {
+
+    transition:
+        transform .5s cubic-bezier(.16,1,.3,1);
+}
+
+.pillar:hover h3 {
+    transform:
+        translateX(8px);
+}
+
+
+/* =========================================================
+   COMMUNITY CARD
+========================================================= */
+
+.community-card {
+
+    transition:
+        transform 1s cubic-bezier(.16,1,.3,1),
+        box-shadow .8s ease;
+}
+
+.community-card:hover {
+
+    transform:
+        translateY(-6px);
+
+    box-shadow:
+        0 45px 110px
+        rgba(0,0,0,.45);
+}
+
+
+/* =========================================================
+   COMMUNITY CIRCLE
+========================================================= */
+
+.community-circle {
+
+    position: relative;
+
+    transition:
+        transform 1s cubic-bezier(.16,1,.3,1),
+        box-shadow .8s ease;
+}
+
+.community-circle::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -18px;
+
+    border:
+        1px solid
+        rgba(198,161,91,.12);
+
+    border-radius:
+        50%;
+
+    animation:
+        circlePulse
+        5s
+        ease-in-out
+        infinite;
+}
+
+@keyframes circlePulse {
+
+    0%,
+    100% {
+        transform: scale(.96);
+        opacity: .35;
+    }
+
+    50% {
+        transform: scale(1.04);
+        opacity: .8;
+    }
+}
+
+.community-card:hover .community-circle {
+
+    transform:
+        scale(1.04);
+
+    box-shadow:
+        0 0 80px
+        rgba(198,161,91,.10);
+}
+
+
+/* =========================================================
+   OFFER CARD
+========================================================= */
+
+.offer-card {
+
+    position: relative;
+    overflow: hidden;
+}
+
+.offer-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -100%;
+    left: -30%;
+
+    width: 40%;
+    height: 300%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.055),
+            transparent
+        );
+
+    transform:
+        rotate(18deg);
+
+    pointer-events:
+        none;
+
+    animation:
+        offerSweep
+        8s
+        ease-in-out
+        infinite;
+}
+
+@keyframes offerSweep {
+
+    0% {
+        left: -50%;
+    }
+
+    45% {
+        left: 130%;
+    }
+
+    100% {
+        left: 130%;
+    }
+}
+
+
+/* =========================================================
+   FOUNDING OFFER
+========================================================= */
+
+.founding-card {
+
+    position: relative;
+    overflow: hidden;
+
+    transform:
+        translateY(70px)
+        scale(.97);
+
+    opacity: 0;
+
+    filter:
+        blur(10px);
+
+    transition:
+        opacity 1.2s cubic-bezier(.16,1,.3,1),
+        transform 1.2s cubic-bezier(.16,1,.3,1),
+        filter 1.2s cubic-bezier(.16,1,.3,1),
+        box-shadow .8s ease;
+
+    will-change:
+        opacity,
+        transform;
+}
+
+
+/* =========================================================
+   FOUNDING CARD VISIBLE
+========================================================= */
+
+.founding-card.is-visible {
+
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    filter:
+        blur(0);
+}
+
+
+/* =========================================================
+   FOUNDING CARD GOLD ATMOSPHERE
+========================================================= */
+
+.founding-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events:
+        none;
+
+    background:
+        radial-gradient(
+            circle 350px at
+            var(--mouse-x, 50%)
+            var(--mouse-y, 50%),
+            rgba(212,175,106,.12),
+            transparent 65%
+        );
+
+    opacity:
+        0;
+
+    transition:
+        opacity .5s ease;
+
+    z-index:
+        0;
+}
+
+.founding-card:hover::after {
+    opacity: 1;
+}
+
+
+/* =========================================================
+   FOUNDING CARD HOVER
+========================================================= */
+
+.founding-card:hover {
+
+    transform:
+        translateY(-6px)
+        scale(1.005);
+
+    box-shadow:
+        0 60px 140px
+        rgba(0,0,0,.62),
+
+        0 0 80px
+        rgba(212,175,106,.05);
+}
+
+
+/* =========================================================
+   FOUNDING CONTENT ABOVE LIGHT
+========================================================= */
+
+.founding-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================================
+   FOUNDING BADGE
+========================================================= */
+
+.founding-card.is-visible .founding-badge {
+
+    animation:
+        foundingBadgeIn
+        .8s
+        cubic-bezier(.16,1,.3,1)
+        .2s
+        both;
+}
+
+@keyframes foundingBadgeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(-20px)
+            scale(.9);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   FOUNDING LEFT
+========================================================= */
+
+.founding-card.is-visible .founding-left {
+
+    animation:
+        foundingLeftIn
+        1s
+        cubic-bezier(.16,1,.3,1)
+        .35s
+        both;
+}
+
+@keyframes foundingLeftIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(-35px);
+
+        filter:
+            blur(8px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(0);
+
+        filter:
+            blur(0);
+    }
+}
+
+
+/* =========================================================
+   FOUNDING RIGHT
+========================================================= */
+
+.founding-card.is-visible .founding-right {
+
+    animation:
+        foundingRightIn
+        1s
+        cubic-bezier(.16,1,.3,1)
+        .5s
+        both;
+}
+
+@keyframes foundingRightIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(35px);
+
+        filter:
+            blur(8px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(0);
+
+        filter:
+            blur(0);
+    }
+}
+
+
+/* =========================================================
+   FOUNDING BOTTOM
+========================================================= */
+
+.founding-card.is-visible .spots {
+
+    animation:
+        foundingBottomIn
+        1s
+        cubic-bezier(.16,1,.3,1)
+        .7s
+        both;
+}
+
+@keyframes foundingBottomIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =========================================================
+   FOUNDING BUTTON ENTRANCE
+========================================================= */
+
+.founding-card.is-visible .founding-button {
+
+    animation:
+        foundingButtonIn
+        1s
+        cubic-bezier(.16,1,.3,1)
+        .85s
+        both;
+}
+
+@keyframes foundingButtonIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px)
+            scale(.96);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   LIMITED NOTE
+========================================================= */
+
+.founding-card.is-visible .limited-note {
+
+    animation:
+        foundingBottomIn
+        1s
+        cubic-bezier(.16,1,.3,1)
+        1s
+        both;
+}
+
+
+/* =========================================================
+   FOUNDING PRICE
+========================================================= */
+
+.founder-price {
+
+    position:
+        relative;
+
+    width:
+        fit-content;
+}
+
+.founder-price strong {
+
+    transition:
+        transform .7s cubic-bezier(.16,1,.3,1),
+        text-shadow .7s ease;
+}
+
+.founding-card:hover
+.founder-price strong {
+
+    transform:
+        translateX(5px);
+
+    text-shadow:
+        0 0 35px
+        rgba(241,215,154,.18);
+}
+
+
+/* =========================================================
+   BUILD ITEMS
+========================================================= */
+
+.build-item {
+
+    transition:
+        padding-left .5s cubic-bezier(.16,1,.3,1),
+        background .5s ease;
+}
+
+.build-item:hover {
+
+    padding-left:
+        10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(212,175,106,.045),
+            transparent
+        );
+}
+
+.build-item > span {
+
+    transition:
+        transform .5s cubic-bezier(.16,1,.3,1);
+}
+
+.build-item:hover > span {
+
+    transform:
+        translateX(4px);
+}
+
+
+/* =========================================================
+   BUILD ITEM STAGGER
+========================================================= */
+
+.founding-card.is-visible .build-item:nth-child(1) {
+    animation-delay: .60s;
+}
+
+.founding-card.is-visible .build-item:nth-child(2) {
+    animation-delay: .72s;
+}
+
+.founding-card.is-visible .build-item:nth-child(3) {
+    animation-delay: .84s;
+}
+
+.founding-card.is-visible .build-item:nth-child(4) {
+    animation-delay: .96s;
+}
+
+
+/* =========================================================
+   PROGRESS BAR
+========================================================= */
+
+.progress-bar {
+
+    transform-origin:
+        left center;
+
+    animation:
+        progressReveal
+        1.5s
+        cubic-bezier(.16,1,.3,1)
+        .5s
+        both;
+}
+
+@keyframes progressReveal {
+
+    from {
+        transform:
+            scaleX(0);
+    }
+
+    to {
+        transform:
+            scaleX(1);
+    }
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.vx-btn,
+.offer-button,
+.founding-button {
+
+    position:
+        relative;
+
+    overflow:
+        hidden;
+
+    isolation:
+        isolate;
+
+    transition:
+        transform .4s cubic-bezier(.16,1,.3,1),
+        box-shadow .5s ease;
+}
+
+.vx-btn::before,
+.offer-button::before,
+.founding-button::before {
+
+    content: "";
+
+    position:
+        absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 80%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.28),
+            transparent
+        );
+
+    transform:
+        skewX(-20deg);
+
+    transition:
+        left .8s cubic-bezier(.16,1,.3,1);
+
+    z-index:
+        -1;
+}
+
+.vx-btn:hover::before,
+.offer-button:hover::before,
+.founding-button:hover::before {
+
+    left:
+        140%;
+}
+
+
+/* =========================================================
+   GOLD BUTTON GLOW
+========================================================= */
+
+.vx-btn-gold:hover,
+.offer-button:hover,
+.founding-button:hover {
+
+    box-shadow:
+        0 15px 55px
+        rgba(198,161,91,.20);
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.nav-links a {
+    position:
+        relative;
+}
+
+.nav-links a::after {
+
+    content: "";
+
+    position:
+        absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 1px;
+
+    background:
+        var(--gold);
+
+    transition:
+        width .4s cubic-bezier(.16,1,.3,1);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* =========================================================
+   HEADER LOGO
+========================================================= */
+
+.logo,
+.footer-logo {
+
+    transition:
+        letter-spacing .6s cubic-bezier(.16,1,.3,1),
+        text-shadow .6s ease;
+}
+
+.logo:hover,
+.footer-logo:hover {
+
+    letter-spacing:
+        .45em;
+
+    text-shadow:
+        0 0 25px
+        rgba(198,161,91,.22);
+}
+
+
+/* =========================================================
+   HERO BUTTON ENTRANCE
+========================================================= */
+
+body.page-loaded .hero-actions {
+
+    animation:
+        heroActionsIn
+        1s
+        cubic-bezier(.16,1,.3,1)
+        .55s
+        both;
+}
+
+@keyframes heroActionsIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =========================================================
+   HERO BOTTOM
+========================================================= */
+
+body.page-loaded .hero-bottom {
+
+    animation:
+        heroBottomIn
+        1s
+        ease
+        1s
+        both;
+}
+
+@keyframes heroBottomIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%,20px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%,0);
+    }
+}
+
+
+/* =========================================================
+   HERO LINE
+========================================================= */
+
+.hero-line {
+
+    transform-origin:
+        left center;
+}
+
+body.page-loaded .hero-line {
+
+    animation:
+        lineReveal
+        1.2s
+        cubic-bezier(.16,1,.3,1)
+        1.1s
+        both;
+}
+
+@keyframes lineReveal {
+
+    from {
+        transform:
+            scaleX(0);
+    }
+
+    to {
+        transform:
+            scaleX(1);
+    }
+}
+
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+.section-head h2,
+.statement h2,
+.big-statement h2,
+.guide-header h2,
+.finale h2 {
+
+    transition:
+        transform .8s cubic-bezier(.16,1,.3,1);
+}
+
+.section-active .section-head h2,
+.section-active .statement h2,
+.section-active .big-statement h2,
+.section-active .guide-header h2,
+.section-active .finale h2 {
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================================================
+   STATEMENT / TEXT REVEALS
+========================================================= */
+
+.statement-inner,
+.section-head,
+.big-statement-inner,
+.guide-header {
+
+    transition:
+        opacity 1s cubic-bezier(.16,1,.3,1),
+        transform 1s cubic-bezier(.16,1,.3,1),
+        filter 1s cubic-bezier(.16,1,.3,1);
+}
+
+
+/* =========================================================
+   FOUNDING PRICE EMPHASIS
+========================================================= */
+
+.founding-card.is-visible .founder-price strong {
+
+    animation:
+        priceReveal
+        1.1s
+        cubic-bezier(.16,1,.3,1)
+        .55s
+        both;
+}
+
+@keyframes priceReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px)
+            scale(.85);
+
+        filter:
+            blur(8px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter:
+            blur(0);
+    }
+}
+
+
+/* =========================================================
+   REGULAR VALUE
+========================================================= */
+
+.founding-card.is-visible .saving {
+
+    animation:
+        savingReveal
+        .8s
+        cubic-bezier(.16,1,.3,1)
+        .45s
+        both;
+}
+
+@keyframes savingReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(-15px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(0);
+    }
+}
+
+
+/* =========================================================
+   SAVE TEXT
+========================================================= */
+
+.founding-card.is-visible .save-text {
+
+    animation:
+        saveTextReveal
+        .8s
+        cubic-bezier(.16,1,.3,1)
+        .8s
+        both;
+}
+
+@keyframes saveTextReveal {
+
+    from {
+
+        opacity: 0;
+
+        letter-spacing:
+            .05em;
+    }
+
+    to {
+
+        opacity: 1;
+
+        letter-spacing:
+            normal;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+
+    animation:
+        none !important;
+
+    transition:
+        none !important;
+
+    scroll-behavior:
+        auto !important;
+}
+
+
+/* =========================================================
+   MOBILE PERFORMANCE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .hero-glow,
+    .hero-grid {
+
+        transition:
+            transform 1s cubic-bezier(.16,1,.3,1);
+    }
+
+    .founding-card:hover {
+
+        transform:
+            translateY(-3px)
+            scale(1);
+    }
+
+    .branding-card:hover,
+    .community-card:hover {
+
+        transform:
+            translateY(-3px);
+    }
+
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+========================================================= */
+
+@media (hover: none) {
+
+    .branding-card:hover::before,
+    .vx-btn:hover::before,
+    .offer-button:hover::before,
+    .founding-button:hover::before {
+
+        left:
+            -120%;
+    }
+
+}
+
+
+/* =========================================================
+   SAFETY
+========================================================= */
+
+img {
+    backface-visibility:
+        hidden;
+}
+
+* {
+    box-sizing:
+        border-box;
+}
+
